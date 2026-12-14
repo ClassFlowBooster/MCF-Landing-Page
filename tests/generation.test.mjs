@@ -192,7 +192,7 @@ test("CGU et CGV : rubrique Parrainage (MCF-App#557, règles du 11/12/2026)", ()
   assert.match(r, /à compter du 15 décembre 2026/);
   assert.match(r, /un enseignant parraine un enseignant, une famille parraine une famille/);
   assert.match(r, /nouveau compte/);
-  assert.match(r, /entre le 1er décembre et le 6 janvier/);
+  assert.match(r, /entre le 15 décembre 2026 et le 6 janvier 2027/);
   assert.match(r, /dans les 30 jours/);
   assert.match(r, /50 % de réduction sur son premier mois/);
   assert.match(r, /déduit de ses mensualités suivantes/);
