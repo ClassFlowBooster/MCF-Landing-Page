@@ -37,6 +37,19 @@ const CARTES = {
   "parents-enfants": { fichier: "og-parents-enfants.png", alt: "MyClassFlow Famille, espace Parents / Enfants : le castor élève et l'accroche « Les devoirs de votre enfant, adaptés en une photo »." },
 };
 
+// Offre de Noël du parrainage (MCF-App#557) : carte cachée, montrée du 15/12/2026 au 6/1/2027 par
+// assets/js/offre-noel.js. Enseignants et Famille seulement (le parrainage ne vise pas les écoles) ;
+// elle mène aux tarifs de l'espace, sauf sur la page Tarifs elle-même.
+function carteOffreNoel(espace, rubrique) {
+  if (espace !== "enseignants" && espace !== "parents-enfants") return "";
+  const contenu = `<span class="offre-cpt"><b data-jours>23</b><span data-jours-libelle>jours</span></span>
+  <span class="offre-txt"><strong>Offre de Noël : votre premier mois offert</strong><span>Inscrivez-vous avec le lien de parrainage d’un abonné, jusqu’au 6 janvier.</span></span>`;
+  const carte = rubrique === "tarifs"
+    ? `<div class="offre-carte">${contenu}</div>`
+    : `<a class="offre-carte" href="/${espace}/tarifs/">${contenu}</a>`;
+  return `\n<div class="offre-noel" data-offre-noel hidden>${carte}</div>`;
+}
+
 function barre(espace, rubrique, megaMenu) {
   const e = ESPACES[espace];
   const lien = (r, texte) =>
@@ -62,7 +75,7 @@ function barre(espace, rubrique, megaMenu) {
 </nav>
 <nav class="mobile-menu" id="menuMobile" hidden aria-label="Navigation mobile">
   <a href="/${espace}/fonctionnalites/">Fonctionnalités</a><a href="/${espace}/tarifs/">${echap(e.tarifs)}</a><a href="/${espace}/telecharger/">Télécharger</a><a href="/evenements/">Événements</a>${autres}
-</nav></header>`;
+</nav></header>${carteOffreNoel(espace, rubrique)}`;
 }
 
 function pied() {
@@ -112,6 +125,7 @@ ${corps}
 ${pied()}
 <script type="module" src="/assets/js/navigation.js"></script>
 <script type="module" src="/assets/js/noel.js"></script>
+<script type="module" src="/assets/js/offre-noel.js"></script>
 ${js}
 ${baliseAudience()}</body>
 </html>

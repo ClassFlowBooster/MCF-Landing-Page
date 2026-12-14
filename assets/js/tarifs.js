@@ -84,3 +84,18 @@ export const remiseAdapter = (formule) => remisePct(ADAPTER[formule].plein, ADAP
 export function euros(v) {
   return v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, " ") + " €";
 }
+
+// Économie avec le lien de parrainage pendant l'offre de Noël (MCF-App#557, règle 1 du 14/12/2026) :
+// remise d'engagement + 1er mois offert au prix payé (avec engagement), ou 1er mois au plein tarif (sans).
+// Arrondi à l'euro comme l'app (offre_parrainage.dart) : une moitié n'est jamais arrondie à la hausse.
+const centimes = (v) => Math.round(v * 100) / 100;
+const euroInferieurSiMoitie = (v) => Math.ceil(centimes(v) - 0.5);
+
+/** type : "enseignant", "essentiel" ou "illimite". */
+export function economieParrainage(type) {
+  const plein = type === "enseignant" ? PROF.plein : ADAPTER[type].plein;
+  const promo = type === "enseignant" ? PROF.promo : ADAPTER[type].promo;
+  const mois = type === "enseignant" ? PROF.moisPromo : ADAPTER.moisPromo;
+  const remise = centimes((plein - promo) * mois);
+  return { avec: euroInferieurSiMoitie(remise + promo), sans: euroInferieurSiMoitie(plein), remise, moisOffert: promo };
+}
