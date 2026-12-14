@@ -1,7 +1,7 @@
 // Page Tarifs de l'espace Parents / Enfants : MyClassFlow Famille (prix TTC).
 import { lienPaiement, texteAdapter, prixHtml, renvoiHtml, insecables, badgeAdapter } from "../../assets/js/tarifs-ui.js";
 import { remiseAdapter, ADAPTATIONS_ESSENTIEL } from "../../assets/js/tarifs.js";
-import { controles } from "./commun.mjs";
+import { controles, economieNoel } from "./commun.mjs";
 import { castorDe } from "./castors.mjs";
 import { bandeMailto } from "./sections.mjs";
 
@@ -34,6 +34,7 @@ export default `<section class="page" data-tarifs="parents-enfants">
       <div class="price" id="ePrice">${prixHtml(e)}</div>
       <span class="quota"><i>${ADAPTATIONS_ESSENTIEL}</i> adaptations par mois</span>
       <div class="fine grow" id="eFine">${renvoiHtml(e)}</div>
+      ${economieNoel("essentiel")}
       <a class="btn ghost" data-paiement="famille:essentiel" href="${lienPaiement("famille", "essentiel", true)}">Je choisis Essentiel</a>
     </div>
 
@@ -47,6 +48,7 @@ export default `<section class="page" data-tarifs="parents-enfants">
       <div class="price" id="iPrice">${prixHtml(i)}</div>
       <span class="quota"><i>∞</i> adaptations illimitées</span>
       <div class="fine grow" id="iFine">${renvoiHtml(i)}</div>
+      ${economieNoel("illimite")}
       <a class="btn" data-paiement="famille:illimite" href="${lienPaiement("famille", "illimite", true)}">Je choisis Illimité</a>
     </div>
   </div>

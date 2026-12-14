@@ -111,3 +111,10 @@ test("montantHt : TTC / (1 + TVA), arrondi au centime", async () => {
   assert.equal(montantHt(59.94), 49.95);
   assert.equal(montantHt(0), 0);
 });
+
+test("économie avec le lien de parrainage, offre de Noël : mêmes montants que l'app (règle 1, arrondi sans monter une moitié)", async () => {
+  const { economieParrainage } = await import("../assets/js/tarifs.js");
+  assert.deepEqual(economieParrainage("enseignant"), { avec: 40, sans: 15, remise: 30, moisOffert: 9.99 });
+  assert.deepEqual(economieParrainage("illimite"), { avec: 20, sans: 10, remise: 15, moisOffert: 4.99 });
+  assert.deepEqual(economieParrainage("essentiel"), { avec: 10, sans: 5, remise: 7.5, moisOffert: 2.49 });
+});

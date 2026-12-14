@@ -219,6 +219,28 @@ test("parrainage : mention sur les tarifs Enseignants et Famille, question Famil
   assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : /);
 });
 
+test("offre de Noël du parrainage : carte cachée sous l'en-tête (Enseignants et Famille), vers les tarifs de l'espace ; économie sur les cartes payantes", () => {
+  const html = (c) => page(PAGES.find((p) => p.chemin === c));
+  for (const p of PAGES.filter((x) => x.espace === "enseignants" || x.espace === "parents-enfants")) {
+    const h = page(p);
+    assert.match(h, /<\/header>\n<div class="offre-noel" data-offre-noel hidden>/, p.chemin);
+    assert.match(h, /<strong>Offre de Noël : votre premier mois offert<\/strong>/, p.chemin);
+    assert.match(h, /lien de parrainage d’un abonné, jusqu’au 6 janvier/, p.chemin);
+    assert.match(h, /<b data-jours>/, p.chemin);
+    assert.match(h, /src="\/assets\/js\/offre-noel\.js"/, p.chemin);
+    if (p.rubrique === "tarifs") assert.match(h, /<div class="offre-carte">/, p.chemin);
+    else assert.match(h, new RegExp(`<a class="offre-carte" href="/${p.espace}/tarifs/">`), p.chemin);
+  }
+  for (const p of PAGES.filter((x) => x.espace === "ecoles")) assert.doesNotMatch(page(p), /offre-noel" data-offre-noel/, p.chemin);
+  const ens = html("/enseignants/tarifs/");
+  assert.match(ens, /<div class="eco" data-offre-noel hidden><strong>Jusqu’à 40 € économisés la 1<sup>re<\/sup> année avec le lien de parrainage d’un abonné<\/strong>/);
+  assert.match(ens, /30,00 € de remise, plus le 1<sup>er<\/sup> mois offert \(9,99 €\) jusqu’au 6 janvier\. Sans engagement : 15 € économisés\./);
+  const fam = html("/parents-enfants/tarifs/");
+  assert.match(fam, /Jusqu’à 20 € économisés sur 6 mois avec le lien de parrainage d’un abonné/);
+  assert.match(fam, /Jusqu’à 10 € économisés sur 6 mois avec le lien de parrainage d’un abonné/);
+  assert.doesNotMatch(html("/ecoles/tarifs/"), /class="eco"/);
+});
+
 test("confidentialité : page générée, liée depuis les CGV et le pied commun", () => {
   const confidentialite = PAGES.find((p) => p.chemin === "/confidentialite/");
   assert.ok(confidentialite);
