@@ -191,6 +191,10 @@ test("CGU et CGV : rubrique Parrainage (MCF-App#557, règles du 11/12/2026)", ()
   const r = html.split(`<h2 id="parrainage">11. Parrainage</h2>`)[1].split("<h2>")[0];
   assert.match(r, /à compter du 15 décembre 2026/);
   assert.match(r, /un enseignant parraine un enseignant, une famille parraine une famille/);
+  assert.match(r, /Chaque utilisateur inscrit, abonné ou non, dispose d’un lien de parrainage personnel/);
+  assert.doesNotMatch(r, /abonné à une offre payante dispose/);
+  assert.match(r, /Si le parrain n’est pas abonné au moment où le mois lui est acquis/);
+  assert.match(r, /Un compte en période d’essai est considéré comme abonné : le mois est déduit de sa première facture/);
   assert.match(r, /nouveau compte/);
   assert.match(r, /entre le 15 décembre 2026 et le 6 janvier 2027/);
   assert.match(r, /dans les 30 jours/);
@@ -210,13 +214,15 @@ test("parrainage : mention sur les tarifs Enseignants et Famille, question Famil
   const html = (c) => page(PAGES.find((p) => p.chemin === c));
   assert.match(html("/cgv/"), /<h2 id="parrainage">11\. Parrainage<\/h2>/);
   for (const c of ["/enseignants/tarifs/", "/parents-enfants/tarifs/"]) {
-    assert.match(html(c), /<p class="trust-note">Déjà abonnés? \?/, c);
+    assert.match(html(c), /<p class="trust-note">Déjà inscrits? \?/, c);
     assert.match(html(c), /href="\/cgv\/#parrainage"/, c);
   }
   assert.match(html("/enseignants/tarifs/"), /Parrainez un collègue/);
   assert.match(html("/parents-enfants/tarifs/"), /une autre famille/);
   assert.match(html("/parents-enfants/"), /Puis-je parrainer une autre famille/);
-  assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : /);
+  assert.doesNotMatch(html("/parents-enfants/"), /si vous êtes abonnés/);
+  assert.match(readFileSync("./llms.txt", "utf8"), /- Offres ponctuelles : MyClassFlow propose parfois des offres limitées dans le temps/);
+  assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : tout inscrit Enseignant ou Famille, abonné ou non, partage son lien/);
 });
 
 test("offre de Noël du parrainage : carte cachée sous l'en-tête (Enseignants et Famille), vers les tarifs de l'espace ; économie sur les cartes payantes", () => {
@@ -225,7 +231,7 @@ test("offre de Noël du parrainage : carte cachée sous l'en-tête (Enseignants 
     const h = page(p);
     assert.match(h, /<\/header>\n<div class="offre-noel" data-offre-noel hidden>/, p.chemin);
     assert.match(h, /<strong>Offre de Noël : votre premier mois offert<\/strong>/, p.chemin);
-    assert.match(h, /lien de parrainage d’un abonné, jusqu’au 6 janvier/, p.chemin);
+    assert.match(h, /lien de parrainage d’un inscrit, jusqu’au 6 janvier/, p.chemin);
     assert.match(h, /<b data-jours>/, p.chemin);
     assert.match(h, /src="\/assets\/js\/offre-noel\.js"/, p.chemin);
     if (p.rubrique === "tarifs") assert.match(h, /<div class="offre-carte">/, p.chemin);
@@ -233,11 +239,11 @@ test("offre de Noël du parrainage : carte cachée sous l'en-tête (Enseignants 
   }
   for (const p of PAGES.filter((x) => x.espace === "ecoles")) assert.doesNotMatch(page(p), /offre-noel" data-offre-noel/, p.chemin);
   const ens = html("/enseignants/tarifs/");
-  assert.match(ens, /<div class="eco" data-offre-noel hidden><strong>Jusqu’à 40 € économisés la 1<sup>re<\/sup> année avec le lien de parrainage d’un abonné<\/strong>/);
+  assert.match(ens, /<div class="eco" data-offre-noel hidden><strong>Jusqu’à 40 € économisés la 1<sup>re<\/sup> année avec le lien de parrainage d’un inscrit<\/strong>/);
   assert.match(ens, /30,00 € de remise, plus le 1<sup>er<\/sup> mois offert \(9,99 €\) jusqu’au 6 janvier\. Sans engagement : 15 € économisés\./);
   const fam = html("/parents-enfants/tarifs/");
-  assert.match(fam, /Jusqu’à 20 € économisés sur 6 mois avec le lien de parrainage d’un abonné/);
-  assert.match(fam, /Jusqu’à 10 € économisés sur 6 mois avec le lien de parrainage d’un abonné/);
+  assert.match(fam, /Jusqu’à 20 € économisés sur 6 mois avec le lien de parrainage d’un inscrit/);
+  assert.match(fam, /Jusqu’à 10 € économisés sur 6 mois avec le lien de parrainage d’un inscrit/);
   assert.doesNotMatch(html("/ecoles/tarifs/"), /class="eco"/);
 });
 

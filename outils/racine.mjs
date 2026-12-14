@@ -56,7 +56,8 @@ ${FICHES.map((f) => lien(adresseFiche(f), f.ariane)).join("\n")}
 - Enseignant : gestion de classe gratuite avec 3 adaptations offertes ; abonnement à ${prix(offreEnseignant(false).prix)} TTC par mois sans engagement, ou ${prix(offreEnseignant(true).prix)} par mois ${offreEnseignant(true).renvoi.replace(/^P/, "p")}
 - École : à partir de ${prix(PLANCHER_ECOLE)} TTC par enseignant et par mois, le prix par enseignant baisse dès 5 enseignants ; devis sur la page Tarifs Écoles.
 - Famille : essai gratuit de 3 adaptations sans carte bancaire, puis un abonnement pour tous les enfants du foyer ; formule Essentiel à ${prix(offreAdapter("essentiel", false).prix)} TTC par mois sans engagement, ou ${prix(offreAdapter("essentiel", true).prix)} par mois ${offreAdapter("essentiel", true).renvoi.replace(/^P/, "p")}
-- Parrainage : un abonné Enseignant ou Famille partage son lien personnel depuis l’application ; la personne qui crée un compte avec ce lien bénéficie d’une remise sur son premier mois, et le parrain reçoit un mois offert (conditions dans les CGU et CGV, rubrique Parrainage).
+- Parrainage : tout inscrit Enseignant ou Famille, abonné ou non, partage son lien personnel depuis l’application ; la personne qui crée un compte avec ce lien bénéficie d’une remise sur son premier mois, et le parrain reçoit un mois offert (conditions dans les CGU et CGV, rubrique Parrainage).
+- Offres ponctuelles : MyClassFlow propose parfois des offres limitées dans le temps, par exemple pendant les fêtes de fin d’année ou lors de grands événements ; elles sont annoncées sur le site et dans l’application, et leurs conditions figurent dans les CGU et CGV.
 
 ${lien("/enseignants/tarifs/", "Tarifs Enseignants")}
 ${lien("/ecoles/tarifs/", "Tarifs Écoles")}

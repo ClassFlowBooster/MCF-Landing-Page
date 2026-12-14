@@ -43,7 +43,7 @@ const CARTES = {
 function carteOffreNoel(espace, rubrique) {
   if (espace !== "enseignants" && espace !== "parents-enfants") return "";
   const contenu = `<span class="offre-cpt"><b data-jours>23</b><span data-jours-libelle>jours</span></span>
-  <span class="offre-txt"><strong>Offre de Noël : votre premier mois offert</strong><span>Inscrivez-vous avec le lien de parrainage d’un abonné, jusqu’au 6 janvier.</span></span>`;
+  <span class="offre-txt"><strong>Offre de Noël : votre premier mois offert</strong><span>Inscrivez-vous avec le lien de parrainage d’un inscrit, jusqu’au 6 janvier.</span></span>`;
   const carte = rubrique === "tarifs"
     ? `<div class="offre-carte">${contenu}</div>`
     : `<a class="offre-carte" href="/${espace}/tarifs/">${contenu}</a>`;

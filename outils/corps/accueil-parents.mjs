@@ -16,7 +16,7 @@ export const QUESTIONS_PARENTS = [
   ["Sur quels appareils ?", "Téléphone, tablette et ordinateur : voir la page <a href=\"/parents-enfants/telecharger/\">Télécharger</a>."],
   ["Combien d'enfants ?", "Un abonnement couvre tous les enfants du foyer."],
   ["Puis-je résilier ?", "Sans engagement, à tout moment. Avec engagement, à la fin des 6 mois."],
-  ["Puis-je parrainer une autre famille ?", "Oui, si vous êtes abonnés : partagez votre lien de parrainage depuis l’application. La famille qui s’inscrit avec ce lien bénéficie d’une remise sur son premier mois, et vous recevez un mois offert. Voir les <a href=\"/cgv/#parrainage\">conditions du parrainage</a>."],
+  ["Puis-je parrainer une autre famille ?", "Oui, abonnés ou non : partagez votre lien de parrainage depuis l’application. La famille qui s’inscrit avec ce lien bénéficie d’une remise sur son premier mois, et vous recevez un mois offert. Voir les <a href=\"/cgv/#parrainage\">conditions du parrainage</a>."],
 ];
 
 export default `<div class="acc">
