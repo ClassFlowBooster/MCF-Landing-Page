@@ -17,5 +17,5 @@ export function controles(engagement, sousEngagement, sousSans) {
 export function economieNoel(type) {
   const e = economieParrainage(type);
   const periode = type === "enseignant" ? "la 1<sup>re</sup> année" : "sur 6 mois";
-  return `<div class="eco" data-offre-noel hidden><strong>Jusqu’à ${e.avec} € économisés ${periode} avec le lien de parrainage d’un abonné</strong>Avec engagement : ${euros(e.remise)} de remise, plus le 1<sup>er</sup> mois offert (${euros(e.moisOffert)}) jusqu’au 6 janvier. Sans engagement : ${e.sans} € économisés.</div>`;
+  return `<div class="eco" data-offre-noel hidden><strong>Jusqu’à ${e.avec} € économisés ${periode} avec le lien de parrainage d’un inscrit</strong>Avec engagement : ${euros(e.remise)} de remise, plus le 1<sup>er</sup> mois offert (${euros(e.moisOffert)}) jusqu’au 6 janvier. Sans engagement : ${e.sans} € économisés.</div>`;
 }

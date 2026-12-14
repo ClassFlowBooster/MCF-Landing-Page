@@ -79,10 +79,10 @@ export default `<article class="page legal">
 
   <h2 id="parrainage">11. Parrainage</h2>
   <p>Le programme de parrainage s’applique à compter du 15 décembre 2026.</p>
-  <p>Chaque abonné à une offre payante dispose d’un lien de parrainage personnel, affiché dans la rubrique « Mon offre » de l’application. Le parrainage se fait au sein d’un même espace : un enseignant parraine un enseignant, une famille parraine une famille. Est filleul la personne qui crée un nouveau compte MyClassFlow à partir de ce lien.</p>
+  <p>Chaque utilisateur inscrit, abonné ou non, dispose d’un lien de parrainage personnel, affiché dans la rubrique « Mon offre » de l’application. Le parrainage se fait au sein d’un même espace : un enseignant parraine un enseignant, une famille parraine une famille. Est filleul la personne qui crée un nouveau compte MyClassFlow à partir de ce lien.</p>
   <p>Le filleul qui s’inscrit entre le 15 décembre 2026 et le 6 janvier 2027 bénéficie de son premier mois d’abonnement offert, s’il s’abonne dans les 30 jours qui suivent son inscription. En dehors de cette période, il bénéficie de 50 % de réduction sur son premier mois. Pour un abonnement avec engagement, cet avantage, calculé sur ce qu’il paie, est déduit de ses mensualités suivantes.</p>
   <p>Pour chaque filleul abonné, le parrain reçoit un mois de son abonnement, au prix qu’il paie, déduit de ses prochaines factures. Ce mois lui est acquis lorsque le filleul a conservé son abonnement plus de 14 jours après son premier paiement, sans l’avoir résilié ni avoir été remboursé. Un parrain peut être récompensé pour 12 filleuls au plus.</p>
-  <p>Si le parrain n’est plus abonné au moment où le mois lui est acquis, ce mois est conservé pendant 3 mois : il est déduit de son abonnement s’il se réabonne dans ce délai ; à défaut, il expire.</p>
+  <p>Si le parrain n’est pas abonné au moment où le mois lui est acquis, ce mois est conservé pendant 3 mois : il est déduit de son abonnement s’il s’abonne dans ce délai ; à défaut, il expire. Un compte en période d’essai est considéré comme abonné : le mois est déduit de sa première facture.</p>
   <p>Ne donnent droit à aucun avantage le parrainage de soi-même, notamment avec la même adresse e-mail ou la même carte bancaire que le parrain, ainsi que la création d’un compte après la suppression d’un compte précédent. Les mois offerts ne sont ni remboursables ni convertibles en argent.</p>
   <p>MyClassFlow peut modifier ou arrêter le programme de parrainage à tout moment ; les mois déjà acquis restent dus.</p>
 
