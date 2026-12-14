@@ -195,10 +195,10 @@ test("CGU et CGV : rubrique Parrainage (MCF-App#557, règles du 11/12/2026)", ()
   assert.match(r, /entre le 15 décembre 2026 et le 6 janvier 2027/);
   assert.match(r, /dans les 30 jours/);
   assert.match(r, /50 % de réduction sur son premier mois/);
-  assert.match(r, /déduit de ses mensualités suivantes/);
-  assert.match(r, /plein tarif de sa formule/);
-  assert.match(r, /plus de 14 jours/);
-  assert.match(r, /première mensualité/);
+  assert.match(r, /calculé sur ce qu’il paie, est déduit de ses mensualités suivantes/);
+  assert.doesNotMatch(r, /plein tarif/);
+  assert.match(r, /au prix qu’il paie/);
+  assert.match(r, /plus de 14 jours après son premier paiement/);
   assert.match(r, /12 filleuls/);
   assert.match(r, /pendant 3 mois/);
   assert.match(r, /même adresse e-mail ou la même carte bancaire/);
