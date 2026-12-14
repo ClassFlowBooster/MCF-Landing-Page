@@ -221,6 +221,7 @@ test("parrainage : mention sur les tarifs Enseignants et Famille, question Famil
   assert.match(html("/parents-enfants/tarifs/"), /une autre famille/);
   assert.match(html("/parents-enfants/"), /Puis-je parrainer une autre famille/);
   assert.doesNotMatch(html("/parents-enfants/"), /si vous êtes abonnés/);
+  assert.match(readFileSync("./llms.txt", "utf8"), /- Offres ponctuelles : MyClassFlow propose parfois des offres limitées dans le temps/);
   assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : tout inscrit Enseignant ou Famille, abonné ou non, partage son lien/);
 });
 
