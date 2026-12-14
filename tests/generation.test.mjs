@@ -210,10 +210,10 @@ test("parrainage : mention sur les tarifs Enseignants et Famille, question Famil
   const html = (c) => page(PAGES.find((p) => p.chemin === c));
   assert.match(html("/cgv/"), /<h2 id="parrainage">11\. Parrainage<\/h2>/);
   for (const c of ["/enseignants/tarifs/", "/parents-enfants/tarifs/"]) {
-    assert.match(html(c), /<p class="trust-note">Déjà abonné/, c);
+    assert.match(html(c), /<p class="trust-note">Déjà abonnés? \?/, c);
     assert.match(html(c), /href="\/cgv\/#parrainage"/, c);
   }
-  assert.match(html("/enseignants/tarifs/"), /un·e collègue/);
+  assert.match(html("/enseignants/tarifs/"), /Parrainez un collègue/);
   assert.match(html("/parents-enfants/tarifs/"), /une autre famille/);
   assert.match(html("/parents-enfants/"), /Puis-je parrainer une autre famille/);
   assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : /);
