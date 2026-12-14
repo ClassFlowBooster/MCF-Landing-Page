@@ -146,7 +146,7 @@ test("CGU et CGV : compte gratuit, 15 rubriques dans l'ordre, montants de tarifs
   const { EN_VIGUEUR_LE } = await import("../outils/corps/cgv.mjs");
   const { offreEnseignant, offreAdapter, PRIX_SALON, euros } = await import("../assets/js/tarifs.js");
   const html = page(PAGES.find((p) => p.chemin === "/cgv/"));
-  const titres = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  const titres = [...html.matchAll(/<h2(?: id="[^"]+")?>([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(titres, [
     "1. Identité de l’éditeur",
     "2. Objet",
@@ -188,7 +188,7 @@ test("CGU et CGV : compte gratuit, 15 rubriques dans l'ordre, montants de tarifs
 
 test("CGU et CGV : rubrique Parrainage (MCF-App#557, règles du 11/12/2026)", () => {
   const html = page(PAGES.find((p) => p.chemin === "/cgv/"));
-  const r = html.split("<h2>11. Parrainage</h2>")[1].split("<h2>")[0];
+  const r = html.split(`<h2 id="parrainage">11. Parrainage</h2>`)[1].split("<h2>")[0];
   assert.match(r, /à compter du 15 décembre 2026/);
   assert.match(r, /un enseignant parraine un enseignant, une famille parraine une famille/);
   assert.match(r, /nouveau compte/);
@@ -204,6 +204,19 @@ test("CGU et CGV : rubrique Parrainage (MCF-App#557, règles du 11/12/2026)", ()
   assert.match(r, /même adresse e-mail ou la même carte bancaire/);
   assert.match(r, /ni remboursables ni convertibles en argent/);
   assert.match(r, /les mois déjà acquis restent dus/);
+});
+
+test("parrainage : mention sur les tarifs Enseignants et Famille, question Famille, llms.txt, ancre des CGV (MCF-App#557)", () => {
+  const html = (c) => page(PAGES.find((p) => p.chemin === c));
+  assert.match(html("/cgv/"), /<h2 id="parrainage">11\. Parrainage<\/h2>/);
+  for (const c of ["/enseignants/tarifs/", "/parents-enfants/tarifs/"]) {
+    assert.match(html(c), /<p class="trust-note">Déjà abonnés? \?/, c);
+    assert.match(html(c), /href="\/cgv\/#parrainage"/, c);
+  }
+  assert.match(html("/enseignants/tarifs/"), /Parrainez un collègue/);
+  assert.match(html("/parents-enfants/tarifs/"), /une autre famille/);
+  assert.match(html("/parents-enfants/"), /Puis-je parrainer une autre famille/);
+  assert.match(readFileSync("./llms.txt", "utf8"), /- Parrainage : /);
 });
 
 test("confidentialité : page générée, liée depuis les CGV et le pied commun", () => {
