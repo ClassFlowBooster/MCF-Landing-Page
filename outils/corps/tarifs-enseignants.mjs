@@ -46,5 +46,7 @@ export default `<section class="page" data-tarifs="enseignants">
     </div>
   </div>
 
+  <p class="trust-note">Déjà abonné·e ? Parrainez un·e collègue depuis l’application : une remise sur son premier mois, et un mois offert pour vous. <a href="/cgv/#parrainage">Conditions du parrainage</a></p>
+
   ${bandeMailto("direction")}
 </section>`;

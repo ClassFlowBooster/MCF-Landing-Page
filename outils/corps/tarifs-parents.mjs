@@ -53,5 +53,7 @@ export default `<section class="page" data-tarifs="parents-enfants">
 
   <div class="reassure"><span>🔒 Paiement sécurisé</span><span>👨‍👩‍👧 Tous les enfants du foyer</span><span>📱 Téléphone, tablette et ordinateur</span></div>
 
+  <p class="trust-note">Déjà abonnés ? Parrainez une autre famille depuis l’application : une remise sur son premier mois, et un mois offert pour vous. <a href="/cgv/#parrainage">Conditions du parrainage</a></p>
+
   ${bandeMailto("ecole")}
 </section>`;
