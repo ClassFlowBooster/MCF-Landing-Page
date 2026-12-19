@@ -66,8 +66,9 @@ test("programme sans domaine : les compétences s'affichent sans titre vide", ()
 });
 
 test("barre des enseignants : lien Programmes officiels, actif sur la rubrique", () => {
-  assert.match(html("/enseignants/"), /href="\/programmes\/">Programmes officiels/);
-  assert.match(html("/programmes/"), /class="nav-link cur" href="\/programmes\/" aria-current="page">Programmes officiels/);
+  assert.match(html("/enseignants/"), /class="nav-link" href="\/programmes\/">Programmes</);
+  assert.match(html("/enseignants/"), /<a href="\/programmes\/">Programmes officiels<\/a>/); // menu mobile
+  assert.match(html("/programmes/"), /class="nav-link cur" href="\/programmes\/" aria-current="page">Programmes</);
   assert.doesNotMatch(html("/ecoles/"), /href="\/programmes\/"/);
 });
 

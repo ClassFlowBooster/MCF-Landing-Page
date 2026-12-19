@@ -65,7 +65,7 @@ function barre(espace, rubrique, megaMenu) {
   </div>
   <div class="nav-links">
     <div class="navrel"><button class="nav-link mega-bouton${rubrique === "fonctionnalites" ? " cur" : ""}" type="button" aria-expanded="false" aria-controls="mega">Fonctionnalités</button>${megaMenu ?? ""}</div>
-    ${espace === "enseignants" ? `<a class="nav-link${rubrique === "programmes" ? " cur" : ""}" href="/programmes/"${rubrique === "programmes" ? ' aria-current="page"' : ""}>Programmes officiels</a>` : ""}
+    ${espace === "enseignants" ? `<a class="nav-link${rubrique === "programmes" ? " cur" : ""}" href="/programmes/"${rubrique === "programmes" ? ' aria-current="page"' : ""}>Programmes</a>` : ""}
     ${lien("tarifs", e.tarifs)}
     ${lien("telecharger", "Télécharger")}
     <a class="nav-link${rubrique === "evenements" ? " cur" : ""}" href="/evenements/"${rubrique === "evenements" ? ' aria-current="page"' : ""}>Événements</a>
