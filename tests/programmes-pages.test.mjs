@@ -69,7 +69,15 @@ test("barre des enseignants : lien « Programmes » (menu mobile : « Programmes
   assert.match(html("/enseignants/"), /class="nav-link" href="\/programmes\/">Programmes</);
   assert.match(html("/enseignants/"), /<a href="\/programmes\/">Programmes officiels<\/a>/); // menu mobile
   assert.match(html("/programmes/"), /class="nav-link cur" href="\/programmes\/" aria-current="page">Programmes</);
-  assert.doesNotMatch(html("/ecoles/"), /href="\/programmes\/"/);
+  // La barre des écoles n'a pas l'entrée (le texte de la page peut renvoyer vers la rubrique).
+  assert.doesNotMatch(html("/ecoles/"), /class="nav-link[^"]*" href="\/programmes\/"|<a href="\/programmes\/">Programmes officiels<\/a>/);
+});
+
+test("mentions des programmes officiels reliées à la rubrique (maillage interne, #681)", () => {
+  assert.match(html("/enseignants/"), /<a class="lien-fiche" href="\/programmes\/">Programmes officiels intégrés<\/a>/);
+  assert.match(html("/enseignants/"), /Les <a class="lien-fiche" href="\/programmes\/">programmes officiels<\/a> sont déjà là/);
+  assert.match(html("/ecoles/"), /Tous les <a class="lien-fiche" href="\/programmes\/">programmes officiels<\/a>/);
+  assert.match(html("/enseignants/fonctionnalites/fiche-de-preparation/"), /des <a class="lien-fiche" href="\/programmes\/">programmes officiels<\/a>, déjà dans l'app/);
 });
 
 test("aucun id en double ; fil d'Ariane visible identique au JSON-LD", () => {

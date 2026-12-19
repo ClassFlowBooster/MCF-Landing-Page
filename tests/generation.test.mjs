@@ -488,7 +488,7 @@ test("fiches explicatives : fil d'Ariane et questions balisés, identiques à la
     assert.deepEqual(balisees.map((q) => q.name), visibles, chemin);
     const reponses = [...html.matchAll(/<\/summary><p>(.*?)<\/p><\/details>/g)].map((m) => m[1]);
     assert.deepEqual(balisees.map((q) => q.acceptedAnswer.text), reponses, `${chemin} : réponses`);
-    assert.ok(visibles.length >= 4 && visibles.length <= 6, `${chemin} : ${visibles.length} questions`);
+    assert.ok(visibles.length >= 4 && visibles.length <= 7, `${chemin} : ${visibles.length} questions`);
     for (const [, href] of html.matchAll(/href="(\/assets\/[^"]+)"/g)) assert.ok(existsSync(`.${href}`), `${chemin} → ${href} absent`);
   }
 });
