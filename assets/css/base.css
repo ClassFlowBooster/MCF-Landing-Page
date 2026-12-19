@@ -923,3 +923,5 @@ a.offre-carte:focus-visible{outline:2px solid var(--coral-500);outline-offset:2p
 .prog-autres h2{font-family:Fraunces,serif;font-size:17px;font-weight:600;margin:0 0 10px}
 @media(max-width:900px){.prog-autres{display:block}}
 @media print{.prog-autres,.prog-nouveau{display:none!important}}
+/* Cibles tactiles de 44 px sur téléphone (charte § Mise en page › Adaptation à la largeur). */
+@media(max-width:600px){.prog-pastille,.prog-bouton{min-height:44px;display:inline-flex;align-items:center}}
