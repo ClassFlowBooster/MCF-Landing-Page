@@ -111,6 +111,7 @@ Une fiche de préparation, c'est une séance pensée avant d'être vécue : son 
 - **Comment relier une fiche de préparation au cahier journal ?** Dans MyClassFlow, choisissez « Rattacher à une séance » depuis la fiche, ou « Insérer une fiche de ma banque » depuis la séance : le contenu est copié dans la séance. Vous l'ajustez pour ce jour-là sans toucher à la fiche d'origine.
 - **Comment prévoir des aides dans une fiche de préparation ?** Gardez le même but pour toute la classe et changez le chemin : un support plus lisible (texte agrandi, lignes espacées, consigne en étapes), un outil en plus, une tâche de plus pour ceux qui ont fini. Avec l'abonnement, MyClassFlow adapte vos supports selon les critères pédagogiques que vous cochez.
 - **Comment retrouver une fiche de préparation l'année suivante ?** Rangez vos fiches en dossiers dès la première année, par matière ou par séquence. Dans MyClassFlow, « Dupliquer » crée une copie que vous corrigez avec ce que vos notes d'après séance vous ont appris, sans perdre la version d'origine.
+- **Les programmes sont-ils à jour ?** Oui. Une veille relit chaque mois le Journal officiel, et un nouveau programme est ajouté dans l'app avant sa rentrée d'entrée en vigueur.
 - **Les fiches de préparation sont-elles gratuites dans MyClassFlow ?** Oui, comme le cahier journal et l'emploi du temps. Le compte gratuit ne demande pas de carte bancaire.
 
 Page complète : [Fiche de préparation](https://myclassflow.fr/enseignants/fonctionnalites/fiche-de-preparation/).
@@ -165,6 +166,7 @@ Le cahier journal relie chaque créneau de la journée à ce que la classe doit 
 - **Que faire d'une séance prévue qui n'a pas eu lieu ?** Reportez-la plutôt que de la supprimer. Dans MyClassFlow, « Reporter » ajoute son contenu pédagogique (objectifs, compétences, matériel, déroulé) à une séance déjà prévue un autre jour, sans effacer ce que celle-ci contenait.
 - **Peut-on imprimer son cahier journal ?** Oui. Depuis un ordinateur, MyClassFlow l'imprime ou le télécharge en PDF, au format jour ou semaine. Depuis un téléphone, vous le téléchargez en PDF.
 - **Peut-on garder une page papier à côté d'un cahier journal numérique ?** Oui, c'est même une bonne façon de faire : on prépare dans MyClassFlow, on imprime la page du jour, et on y note au crayon ce qui s'est passé pendant la classe. Le soir, le contenu d'une séance qui a sauté se reporte sur une séance déjà prévue. Le document imprimé est le PDF exporté depuis votre cahier journal dans l'app.
+- **Les programmes sont-ils à jour ?** Oui. Une veille relit chaque mois le Journal officiel, et un nouveau programme est ajouté dans l'app avant sa rentrée d'entrée en vigueur.
 - **Le cahier journal est-il gratuit dans MyClassFlow ?** Oui, comme les fiches de préparation et l'emploi du temps. Le compte gratuit ne demande pas de carte bancaire.
 
 Page complète : [Cahier journal](https://myclassflow.fr/enseignants/fonctionnalites/cahier-journal/).

@@ -87,6 +87,7 @@ export default {
     ["Rangez-la dans votre banque", "Classez vos fiches en dossiers, par matière ou par séquence. « Dupliquer » en fait une variante sans repartir de zéro."],
     ["Rattachez-la à une séance", "Son contenu est copié dans la séance de votre cahier journal : le jour venu, tout est prêt."],
   ],
+  noteEtapes: ["Les programmes officiels, déjà dans l'app", "Toutes les compétences des programmes officiels, déjà dans l'app : maternelle, élémentaire (programmes 2025-2026), collège, lycée général, technologique et professionnel (matières générales)."],
   titreEtapes: "Comment la préparer dans MyClassFlow ?",
   illustration,
   blocs: [{ titre: "À quoi ressemble une séance de CE1 avec notre trame ?", html: exemple }],
@@ -102,6 +103,7 @@ export default {
     ["Comment relier une fiche de préparation au cahier journal ?", "Dans MyClassFlow, choisissez « Rattacher à une séance » depuis la fiche, ou « Insérer une fiche de ma banque » depuis la séance : le contenu est copié dans la séance. Vous l'ajustez pour ce jour-là sans toucher à la fiche d'origine."],
     ["Comment prévoir des aides dans une fiche de préparation ?", "Gardez le même but pour toute la classe et changez le chemin : un support plus lisible (texte agrandi, lignes espacées, consigne en étapes), un outil en plus, une tâche de plus pour ceux qui ont fini. Avec l'abonnement, MyClassFlow adapte vos supports selon les critères pédagogiques que vous cochez."],
     ["Comment retrouver une fiche de préparation l'année suivante ?", "Rangez vos fiches en dossiers dès la première année, par matière ou par séquence. Dans MyClassFlow, « Dupliquer » crée une copie que vous corrigez avec ce que vos notes d'après séance vous ont appris, sans perdre la version d'origine."],
+    ["Les programmes sont-ils à jour ?", "Oui. Une veille relit chaque mois le Journal officiel, et un nouveau programme est ajouté dans l'app avant sa rentrée d'entrée en vigueur."],
     ["Les fiches de préparation sont-elles gratuites dans MyClassFlow ?", "Oui, comme le cahier journal et l'emploi du temps. Le compte gratuit ne demande pas de carte bancaire."],
   ],
   publics: [

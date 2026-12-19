@@ -58,6 +58,7 @@ export function fiche(f) {
       </ol>
       ${f.illustration || ""}
     </div>
+    ${f.noteEtapes ? `<div class="modele"><div><b>${f.noteEtapes[0]}</b><p>${f.noteEtapes[1]}</p></div></div>` : ""}
   </section>
 
   ${f.blocs.map((b) => `<section class="fiche-partie">

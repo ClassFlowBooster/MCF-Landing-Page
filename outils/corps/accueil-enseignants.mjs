@@ -23,7 +23,7 @@ export default (titre) => `<div class="acc">
           <a class="lbtn lbtn-primary lbtn-lg" href="https://app.myclassflow.fr">Créer mon compte gratuit ${FLECHE}</a>
           <a class="lbtn lbtn-ghost lbtn-lg" href="#etapes">Voir comment ça marche</a>
         </div>
-        <div class="hero-reassure"><span>${COCHE} Hébergé en France</span><span>${COCHE} Conforme RGPD</span><span>${COCHE} Conçu avec des enseignants</span></div>
+        <div class="hero-reassure"><span>${COCHE} Hébergé en France</span><span>${COCHE} Conforme RGPD</span><span>${COCHE} Conçu avec des enseignants</span><span>${COCHE} Programmes officiels intégrés</span></div>
       </div>
       <div class="hero-demo">
         ${comparateur()}
@@ -55,7 +55,7 @@ export default (titre) => `<div class="acc">
       <div class="sec-head center">
         <span class="eyebrow center">La solution</span>
         <h2 class="h-section">Tout ce qu'il faut pour votre classe</h2>
-        <p class="llede">La gestion de classe est gratuite, avec 3 adaptations offertes. L'IA qui adapte vos supports est dans l'abonnement.</p>
+        <p class="llede">La gestion de classe est gratuite, avec 3 adaptations offertes. L'IA qui adapte vos supports est dans l'abonnement. Les programmes officiels sont déjà là, de la maternelle au lycée&nbsp;: vous choisissez une compétence, vous ne la recopiez pas.</p>
       </div>
       <div class="themes">
         ${THEMES.map((t) => `<div class="theme-carte"><h3>${t.titre}</h3><p>${t.sous}</p><ul>${t.outils.map((o) => `<li>${nomLie(o)} <span class="tg ${o.k}">${libelleBadge(o)}</span></li>`).join("")}</ul></div>`).join("\n        ")}
