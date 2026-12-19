@@ -32,6 +32,15 @@ test("« ecrire » trouve « Écrire » ; 30 compétences au plus, total exact",
   assert.equal(r.total, INDEX.competences.filter((c) => normaliser(c[0]).includes("ecrire")).length);
 });
 
+test("« fluence » : les compétences qui commencent par le mot passent avant « influence »", () => {
+  const r = chercher(INDEX, "fluence");
+  assert.match(normaliser(r.competences[0][0]), /(^|[^a-z])fluence/);
+});
+
+test("caractères spéciaux dans la requête : aucune erreur", () => {
+  for (const q of ["(1/2", "a+b", "[x]", "c'est", "50 %"]) assert.doesNotThrow(() => chercher(INDEX, q));
+});
+
 test("plusieurs mots : tous doivent figurer", () => {
   const r = chercher(INDEX, "francais ce1");
   assert.ok(r.pages.some((p) => p[1] === "/programmes/ce1/francais/"));

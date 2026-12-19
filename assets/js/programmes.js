@@ -23,7 +23,11 @@ export function chercher(index, requete, max = MAX_COMPETENCES) {
   const contient = (texte) => mots.every((m) => texte.includes(m));
   const pages = index.pages.filter(([titre, , , niveau, matiere]) =>
     contient(normaliser(`${titre} ${niveau} ${NOMS_LONGS[niveau] ?? ""} ${matiere ?? ""}`.replace(/_/g, " "))));
-  const toutes = index.competences.filter(([libelle]) => contient(normaliser(libelle)));
+  // Les compétences où chaque mot commence un mot du texte passent devant (« fluence » avant « influence »).
+  const debutDeMot = (texte) => mots.every((m) => new RegExp(`(^|[^a-z0-9])${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(texte));
+  const toutes = index.competences
+    .map((c) => [c, normaliser(c[0])]).filter(([, n]) => contient(n))
+    .map(([c, n], i) => [c, debutDeMot(n) ? 0 : 1, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([c]) => c);
   return { pages, competences: toutes.slice(0, max), total: toutes.length };
 }
 
@@ -41,6 +45,9 @@ export function texteListe(racine, titre) {
 }
 
 // ---------- Navigateur ----------
+
+// Adresses résolues depuis ce script (/assets/js/) : le site fonctionne aussi servi depuis un sous-dossier.
+const adresse = (chemin) => new URL(`../..${chemin}`, import.meta.url).href;
 
 const echap = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -73,7 +80,7 @@ function brancher() {
   const corps = surimp.querySelector(".prog-corps");
   const pied = surimp.querySelector(".prog-pied");
 
-  const ligne = (l, i, q) => `<a class="prog-ligne${i === active ? " on" : ""}" href="${echap(l.chemin)}" data-i="${i}" role="option" aria-selected="${i === active}">
+  const ligne = (l, i, q) => `<a class="prog-ligne${i === active ? " on" : ""}" href="${echap(adresse(l.chemin))}" data-i="${i}" role="option" aria-selected="${i === active}">
     <span class="prog-vig" aria-hidden="true">${l.vig}</span><span class="prog-txt"><span class="prog-t">${surligner(l.titre, q)}</span><span class="prog-s">${echap(l.sous)}</span></span></a>`;
 
   function afficher() {
@@ -118,7 +125,7 @@ function brancher() {
     champ.focus();
     if (!index) {
       try {
-        const reponse = await fetch("/programmes/recherche.json");
+        const reponse = await fetch(adresse("/programmes/recherche.json"));
         if (!reponse.ok) throw new Error(String(reponse.status));
         index = await reponse.json();
         afficher();
@@ -148,7 +155,7 @@ function brancher() {
     if (e.key === "Escape") { e.preventDefault(); fermer(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); activer(active + 1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); activer(active - 1); }
-    else if (e.key === "Enter" && lignes[active]) { e.preventDefault(); location.href = lignes[active].chemin; }
+    else if (e.key === "Enter" && lignes[active]) { e.preventDefault(); location.href = adresse(lignes[active].chemin); }
   });
 
   // Impression : les blocs repliés s'ouvrent le temps de l'impression.
