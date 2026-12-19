@@ -85,3 +85,17 @@ export const indexPages = (modele) => modele.niveaux.flatMap((n) => [
   [`Programmes officiels en ${n.nom}`, n.chemin, `${n.matieres.length} matières`, n.code, ""],
   ...n.matieres.map((m) => [`${m.libelle} en ${n.nom}`, m.chemin, m.actuel ? `${m.actuel.competences.length} compétences · programme ${m.actuel.annee}` : `à partir de la rentrée ${m.suivant.debut}`, n.code, m.code]),
 ]);
+
+/** Chemins publics d'un modèle : page de chaque niveau qui a des matières, page de chaque matière. */
+export const chemins = (modele) => modele.niveaux.flatMap((n) => (n.matieres.length ? [n.chemin, ...n.matieres.map((m) => m.chemin)] : []));
+
+/** Compare deux instantanés : pages ajoutées et pages disparues (triées). Sert de garde-fou à l'import. */
+export function comparer(ancien, nouveau) {
+  const avant = new Set(chemins(construire(ancien)));
+  const apres = new Set(chemins(construire(nouveau)));
+  return {
+    avant: avant.size, apres: apres.size,
+    ajoutees: [...apres].filter((c) => !avant.has(c)).sort(),
+    supprimees: [...avant].filter((c) => !apres.has(c)).sort(),
+  };
+}

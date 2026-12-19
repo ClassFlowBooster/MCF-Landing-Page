@@ -1,20 +1,22 @@
 // Importe les programmes de MCF-App (app/supabase/referentiels/donnees/, YAML) dans
 // l'instantané versionné donnees/programmes.json, lu par la génération du site.
-// Usage : npm run importer-programmes -- <dossier donnees de MCF-App> [--rentree 2026]
+// Usage : npm run importer-programmes -- <dossier donnees de MCF-App> [--rentree 2026] [--autoriser-suppression]
+// Garde-fou : si une page publiée disparaîtrait (YAML oublié, matière retirée…), l'import
+// est refusé et programmes.json reste intact, sauf avec --autoriser-suppression.
 // À relancer à chaque nouveau programme repéré par la veille mensuelle (MCF-App#681),
 // puis `npm run generer`. Jamais lancé en CI (dépendance de développement `yaml`).
-import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { aujourdhui } from "../dates.mjs";
-import { construire } from "./modele.mjs";
+import { comparer, construire } from "./modele.mjs";
 
 const args = process.argv.slice(2);
 const dossier = args.find((a) => !a.startsWith("--"));
 const i = args.indexOf("--rentree");
 const rentree = i >= 0 ? Number(args[i + 1]) : 2026;
 if (!dossier || !Number.isInteger(rentree)) {
-  console.error("Usage : npm run importer-programmes -- <dossier donnees de MCF-App> [--rentree 2026]");
+  console.error("Usage : npm run importer-programmes -- <dossier donnees de MCF-App> [--rentree 2026] [--autoriser-suppression]");
   process.exit(1);
 }
 
@@ -39,5 +41,18 @@ for (const sous of readdirSync(dossier).sort()) {
 
 const instantane = { rentree, date: aujourdhui(), disciplines, programmes };
 construire(instantane); // refuse un instantané incohérent avant de l'écrire
-writeFileSync("donnees/programmes.json", JSON.stringify(instantane, null, 1) + "\n");
+
+const SORTIE = "donnees/programmes.json";
+if (existsSync(SORTIE)) {
+  const r = comparer(JSON.parse(readFileSync(SORTIE, "utf8")), instantane);
+  console.log(`pages : ${r.avant} → ${r.apres} (+${r.ajoutees.length}, −${r.supprimees.length})`);
+  for (const c of r.ajoutees) console.log(`  + ${c}`);
+  for (const c of r.supprimees) console.log(`  − ${c}`);
+  if (r.supprimees.length && !args.includes("--autoriser-suppression")) {
+    console.error(`import refusé : ${r.supprimees.length} page(s) publiée(s) disparaîtrai(en)t. ${SORTIE} est intact.`);
+    console.error("Si la suppression est voulue, relancer avec --autoriser-suppression (et prévoir une redirection 301 sur le serveur).");
+    process.exit(1);
+  }
+}
+writeFileSync(SORTIE, JSON.stringify(instantane, null, 1) + "\n");
 console.log(`écrit donnees/programmes.json : ${programmes.length} programmes, rentrée ${rentree}`);

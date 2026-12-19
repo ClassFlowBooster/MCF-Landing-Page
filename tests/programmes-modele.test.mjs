@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { construire, indexRecherche, slugMatiere, NIVEAUX } from "../outils/programmes/modele.mjs";
+import { comparer, construire, indexRecherche, slugMatiere, NIVEAUX } from "../outils/programmes/modele.mjs";
 
 const comp = (libelle, domaine, niveau) => ({ libelle, domaine, ...(niveau ? { niveau } : {}) });
 const prog = (code, discipline, cycle, application, extra = {}) => ({
@@ -81,4 +81,20 @@ test("l'instantané versionné se construit sans erreur", async () => {
   assert.equal(m.niveaux.length, 19);
   const pages = m.niveaux.reduce((s, n) => s + n.matieres.length, 0);
   assert.ok(pages > 200, `${pages} pages matière`);
+});
+
+test("comparer : aucune différence sur un même instantané", () => {
+  const r = comparer(BASE, BASE);
+  assert.deepEqual([r.ajoutees, r.supprimees], [[], []]);
+  assert.equal(r.avant, r.apres);
+});
+
+test("comparer : détecte une page disparue même si le total augmente", () => {
+  const nouveau = { ...BASE, programmes: [
+    ...BASE.programmes.filter((p) => p.code !== "francais_cycle1_2024"),
+    prog("eps_cycle3_2020", "eps", "cycle3", [{ niveau: "cm1", rentree_debut: 2020 }]),
+  ] };
+  const r = comparer(BASE, nouveau);
+  assert.deepEqual(r.supprimees, ["/programmes/gs/", "/programmes/gs/francais/"]);
+  assert.deepEqual(r.ajoutees, ["/programmes/cm1/", "/programmes/cm1/eps/"]);
 });
