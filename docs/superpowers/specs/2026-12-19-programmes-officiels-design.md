@@ -68,3 +68,16 @@ Les compétences sont reprises sans reformulation. Chaque page cite le texte, le
 ## Hors champ
 
 Les pages de comparaison entre programmes, les fiches par compétence et l'export PDF. La PR #70 (mentions « programmes officiels intégrés ») reste séparée : elle pourra pointer vers `/programmes/`.
+
+## Relecture design (mcf:mcf-design, critique)
+
+| Référence | Endroit | Écart | Correction |
+|---|---|---|---|
+| IA-06 | `.prog-source`, toutes les pages matière | bordure gauche corail sur l'encadré Source | corrigé : contour complet, fond neutre `paper-2`, rayon 14 (charte § Formes) |
+| charte § Formes | `.prog-source`, `.prog-bandeau` | rayons 10 et coins asymétriques sur des encadrés | corrigé : rayon 14 (carte) |
+| IA-02 (exception) | recherche en surimpression | halo corail autour de la barre | exception prévue par la charte (focus de la recherche en surimpression), valeurs reprises de `RechercheSurimpression` |
+| charte § Vue d'ensemble (tutoiement) | textes de la rubrique | vouvoiement | écart voulu : le site vitrine vouvoie partout, le tutoiement vaut pour l'app |
+
+Pastilles de couleur : seulement devant les noms de matière (charte § Couleurs, couleurs de matière). Petits libellés en majuscules (« Sommaire », « Pages ») : permis pour nommer une section d'un écran dense (charte § Typographie). Le contrôle des jetons (`verifier-charte-jetons.mjs`) ne s'applique pas ici : la PR ne touche aucun fichier de jetons de MCF-App.
+
+**Verdict : conforme** une fois les deux corrections faites.
