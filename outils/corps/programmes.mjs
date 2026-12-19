@@ -64,7 +64,7 @@ export function pageNiveau(modele, n) {
   return `<article class="page prog">
   ${filAriane([["Enseignants", "/enseignants/"], ["Programmes officiels", RACINE], [n.nom, null]])}
   <h1 class="prog-h1">Programmes officiels en ${n.nom}</h1>
-  <p class="prog-chapo">Toutes les matières de ${n.nom}, avec le programme en vigueur à la rentrée ${modele.rentree} et, quand il est déjà publié, celui de la rentrée suivante.</p>
+  <p class="prog-chapo">Toutes les matières de ${n.nom}, avec le programme en vigueur à la rentrée ${modele.rentree} et, quand il est déjà publié, le prochain programme.</p>
   ${recherche()}
   <div class="prog-matieres">
     ${n.matieres.map((m) => `<a class="prog-carte prog-matiere" href="${m.chemin}">
@@ -79,7 +79,7 @@ export function pageNiveau(modele, n) {
 // ---------- Page matière ----------
 
 /** Compétences rangées par domaine (domaines racines en h2, sous-domaines en h3). */
-export function arbre(p) {
+export function arbre(p, prefixe = "") {
   const enfants = new Map();
   for (const d of p.domaines) enfants.set(d.parent ?? "", [...(enfants.get(d.parent ?? "") ?? []), d]);
   const parDomaine = new Map();
@@ -92,11 +92,11 @@ export function arbre(p) {
   const compte = (code) => (parDomaine.get(code)?.length ?? 0) + (enfants.get(code) ?? []).reduce((s, e) => s + compte(e.code), 0);
   const liste = (l) => (l?.length ? `<ul class="prog-comp">${l.map((t) => `<li>${echap(t)}</li>`).join("")}</ul>` : "");
   const rendu = (parent, prof) => (enfants.get(parent) ?? []).filter((d) => compte(d.code)).map((d) => (prof === 0
-    ? `<section class="prog-domaine" id="${d.code}"><h2>${echap(d.libelle)} <span class="prog-petit">${compte(d.code)}</span></h2>${liste(parDomaine.get(d.code))}${rendu(d.code, 1)}</section>`
+    ? `<section class="prog-domaine" id="${echap(prefixe + d.code)}"><h2>${echap(d.libelle)} <span class="prog-petit">${compte(d.code)}</span></h2>${liste(parDomaine.get(d.code))}${rendu(d.code, 1)}</section>`
     : `<h3 class="prog-sdom${prof > 1 ? " prog-sdom--n2" : ""}">${echap(d.libelle)}</h3>${liste(parDomaine.get(d.code))}${rendu(d.code, prof + 1)}`)).join("");
   const racines = (enfants.get("") ?? []).filter((d) => compte(d.code));
-  const html = rendu("", 0) + (orphelines.length ? `<section class="prog-domaine" id="competences">${racines.length ? "<h2>Autres compétences</h2>" : ""}${liste(orphelines)}</section>` : "");
-  const sommaire = racines.map((d) => `<a href="#${d.code}">${echap(d.libelle)}</a>`).join("") + (orphelines.length && racines.length ? `<a href="#competences">Autres compétences</a>` : "");
+  const html = rendu("", 0) + (orphelines.length ? `<section class="prog-domaine" id="${prefixe}competences">${racines.length ? "<h2>Autres compétences</h2>" : ""}${liste(orphelines)}</section>` : "");
+  const sommaire = racines.map((d) => `<a href="#${echap(prefixe + d.code)}">${echap(d.libelle)}</a>`).join("") + (orphelines.length && racines.length ? `<a href="#${prefixe}competences">Autres compétences</a>` : "");
   return { html, sommaire };
 }
 
@@ -105,7 +105,9 @@ const blocs = (p, n) => [
   p.attendus.length ? `<details class="prog-plus"><summary>Attendus de fin de cycle (${p.attendus.length})</summary><ul>${p.attendus.map((r) => `<li>${echap(r)}</li>`).join("")}</ul></details>` : "",
 ].join("");
 
-const source = (p, modele) => `<div class="prog-source" id="source"><b>Source :</b> ${echap(p.texte)}. <a href="${echap(p.url)}" target="_blank" rel="noopener">Lire le texte officiel</a>
+// Lien vers le texte officiel : seulement une adresse https (donnée importée, jamais un javascript:).
+const lienOfficiel = (url) => (/^https:\/\//.test(url) ? ` <a href="${echap(url)}" target="_blank" rel="noopener">Lire le texte officiel</a>` : "");
+const source = (p, modele, id = "source") => `<div class="prog-source" id="${id}"><b>Source :</b> ${echap(p.texte)}.${lienOfficiel(p.url)}
     <span class="prog-petit">Compétences reprises sans modification (Licence Ouverte etalab 2.0). Données du ${dateFr(modele.date)}.${p.socle.length ? ` Domaines du socle : ${p.socle.map(echap).join(", ")}.` : ""}</span></div>`;
 
 export const titreMatiere = (n, m) => `Programme ${deMatiere(m.libelle)} en ${n.nom}`;
@@ -117,7 +119,7 @@ export function pageMatiere(modele, n, m) {
   const bandeau = aVenir
     ? `<div class="prog-bandeau"><b>Ce programme s’applique à partir de la rentrée ${p.debut}.</b> Il est déjà publié au Bulletin officiel.</div>`
     : m.suivant ? `<div class="prog-bandeau"><b>Nouveau programme à la rentrée ${m.suivant.debut}.</b> En ${n.nom}, le programme ${m.suivant.annee} (${pluriel(m.suivant.competences.length, "compétence")}) remplacera celui-ci. <a href="#nouveau-programme">Voir le nouveau programme</a></div>` : "";
-  const nouveau = m.actuel && m.suivant ? (() => { const s = arbre(m.suivant); return `<details class="prog-plus prog-nouveau" id="nouveau-programme"><summary>Le programme de la rentrée ${m.suivant.debut} (${pluriel(m.suivant.competences.length, "compétence")})</summary>${source(m.suivant, modele)}${blocs(m.suivant, n)}${s.html}</details>`; })() : "";
+  const nouveau = m.actuel && m.suivant ? (() => { const s = arbre(m.suivant, "suivant-"); return `<details class="prog-plus prog-nouveau" id="nouveau-programme"><summary>Le programme de la rentrée ${m.suivant.debut} (${pluriel(m.suivant.competences.length, "compétence")})</summary>${source(m.suivant, modele, "suivant-source")}${blocs(m.suivant, n)}${s.html}</details>`; })() : "";
   const autres = n.matieres.filter((x) => x.code !== m.code);
   return `<article class="page prog prog-page">
   <aside class="prog-sommaire" aria-label="Sommaire">
@@ -125,7 +127,7 @@ export function pageMatiere(modele, n, m) {
     ${autres.length ? `<p class="prog-st">Autres matières en ${n.nom}</p>${autres.map((x) => `<a href="${x.chemin}">${echap(x.libelle)}</a>`).join("")}` : ""}
   </aside>
   <div class="prog-contenu">
-  ${filAriane([["Programmes officiels", RACINE], [n.nom, n.chemin], [echap(m.libelle), null]])}
+  ${filAriane([["Enseignants", "/enseignants/"], ["Programmes officiels", RACINE], [n.nom, n.chemin], [echap(m.libelle), null]])}
   <h1 class="prog-h1">${echap(titreMatiere(n, m))}</h1>
   <p class="prog-chapo">${pluriel(p.competences.length, "compétence")} à travailler en ${n.nom}, classées par domaine, telles qu’elles figurent dans le programme officiel ${aVenir ? `qui s’applique à la rentrée ${p.debut}` : `en vigueur à la rentrée ${modele.rentree}`}.</p>
   ${recherche()}
@@ -135,6 +137,7 @@ export function pageMatiere(modele, n, m) {
   ${blocs(p, n) ? `<div id="reperes">${blocs(p, n)}</div>` : ""}
   <div data-prog-liste>${a.html}</div>
   ${nouveau}
+  ${autres.length ? `<nav class="prog-autres" aria-label="Autres matières en ${n.nom}"><h2>Autres matières en ${n.nom}</h2><div class="prog-pastilles">${autres.map((x) => `<a class="prog-pastille" href="${x.chemin}">${echap(x.libelle)}</a>`).join("")}</div></nav>` : ""}
   ${appel(`Ces compétences ${deMatiere(m.libelle)} en ${n.nom}, directement dans vos fiches de préparation`)}
   </div>
 </article>`;

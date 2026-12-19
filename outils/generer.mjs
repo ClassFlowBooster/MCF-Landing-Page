@@ -7,7 +7,7 @@ import { PAGES, PAGE_404 } from "./pages.mjs";
 import { page } from "./gabarits.mjs";
 import { sitemap, robots, llms, llmsFull, dateModification } from "./racine.mjs";
 import { MODELE } from "./programmes/donnees.mjs";
-import { indexRecherche } from "./programmes/modele.mjs";
+import { indexRecherche, indexPages } from "./programmes/modele.mjs";
 
 // Feuille du proto, réduite pour chaque page qui montre un visuel de l'app.
 const cssProto = readFileSync("assets/css/visuels-proto.css", "utf8");
@@ -25,7 +25,7 @@ for (const p of PAGES) {
 
 // Index de la recherche de la rubrique Programmes officiels, chargé à la première ouverture.
 writeFileSync("programmes/recherche.json", JSON.stringify({
-  pages: MODELE.niveaux.flatMap((n) => [[`Programmes officiels en ${n.nom}`, n.chemin, `${n.matieres.length} matières`, n.code, n.slug], ...n.matieres.map((m) => [`${m.libelle} en ${n.nom}`, m.chemin, m.actuel ? `${m.actuel.competences.length} compétences · programme ${m.actuel.annee}` : `à partir de la rentrée ${m.suivant.debut}`, n.code, m.code])]),
+  pages: indexPages(MODELE),
   competences: indexRecherche(MODELE),
 }));
 console.log("écrit programmes/recherche.json");

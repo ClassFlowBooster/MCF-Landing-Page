@@ -76,6 +76,12 @@ export function construire(instantane) {
   return { rentree, date, niveaux };
 }
 
-/** Index de la recherche : une ligne par compétence du programme en vigueur, [libellé, chemin, matière, niveau]. */
+/** Index de la recherche : une ligne par compétence du programme en vigueur, [libellé, chemin, matière, niveau, code du niveau, code de la matière]. */
 export const indexRecherche = (modele) =>
-  modele.niveaux.flatMap((n) => n.matieres.filter((m) => m.actuel).flatMap((m) => m.actuel.competences.map((c) => [c.libelle, m.chemin, m.libelle, n.nom])));
+  modele.niveaux.flatMap((n) => n.matieres.filter((m) => m.actuel).flatMap((m) => m.actuel.competences.map((c) => [c.libelle, m.chemin, m.libelle, n.nom, n.code, m.code])));
+
+/** Pages proposées par la recherche : [titre, chemin, sous-titre, code du niveau, code de la matière]. */
+export const indexPages = (modele) => modele.niveaux.flatMap((n) => [
+  [`Programmes officiels en ${n.nom}`, n.chemin, `${n.matieres.length} matières`, n.code, ""],
+  ...n.matieres.map((m) => [`${m.libelle} en ${n.nom}`, m.chemin, m.actuel ? `${m.actuel.competences.length} compétences · programme ${m.actuel.annee}` : `à partir de la rentrée ${m.suivant.debut}`, n.code, m.code]),
+]);

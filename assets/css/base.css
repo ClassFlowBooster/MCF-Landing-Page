@@ -919,3 +919,7 @@ a.offre-carte:focus-visible{outline:2px solid var(--coral-500);outline-offset:2p
   body{background:#fff}.prog-page{display:block}.prog-plus{border:0;padding:0}.prog-comp li{font-size:11pt;padding:2px 0 2px 14px}
   .prog-domaine h2{font-size:15pt;margin:14px 0 4px;break-after:avoid}.prog-source{border:0;padding:0}
 }
+.prog-autres{display:none;margin-top:28px}
+.prog-autres h2{font-family:Fraunces,serif;font-size:17px;font-weight:600;margin:0 0 10px}
+@media(max-width:900px){.prog-autres{display:block}}
+@media print{.prog-autres,.prog-nouveau{display:none!important}}

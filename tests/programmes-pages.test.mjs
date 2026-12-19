@@ -65,11 +65,28 @@ test("programme sans domaine : les compétences s'affichent sans titre vide", ()
   assert.doesNotMatch(a.html, /<h2><\/h2>|Autres compétences/);
 });
 
-test("barre des enseignants : lien Programmes officiels, actif sur la rubrique", () => {
+test("barre des enseignants : lien « Programmes » (menu mobile : « Programmes officiels »), actif sur la rubrique", () => {
   assert.match(html("/enseignants/"), /class="nav-link" href="\/programmes\/">Programmes</);
   assert.match(html("/enseignants/"), /<a href="\/programmes\/">Programmes officiels<\/a>/); // menu mobile
   assert.match(html("/programmes/"), /class="nav-link cur" href="\/programmes\/" aria-current="page">Programmes</);
   assert.doesNotMatch(html("/ecoles/"), /href="\/programmes\/"/);
+});
+
+test("aucun id en double ; fil d'Ariane visible identique au JSON-LD", () => {
+  for (const p of progs) {
+    const h = page(p);
+    const ids = [...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${p.chemin} : id en double`);
+    const visible = [...h.match(/<nav class="ariane"[\s\S]*?<\/nav>/)[0].matchAll(/<li[^>]*>(?:<a [^>]*>)?([^<]*)/g)].map((m) => m[1]);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"].find((o) => o["@type"] === "BreadcrumbList");
+    assert.deepEqual(visible, ld.itemListElement.map((i) => i.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")), p.chemin);
+  }
+});
+
+test("lien officiel : seulement une adresse https", () => {
+  const n = MODELE.niveaux[5];
+  const m = { code: "x", libelle: "X", chemin: "/x/", actuel: { code: "x_2024", libelle: "x", annee: "2024", debut: 2024, texte: "T", url: "javascript:alert(1)", socle: [], domaines: [], competences: [{ libelle: "c" }], attendus: [], reperes: [] } };
+  assert.doesNotMatch(pageMatiere(MODELE, n, m), /javascript:/);
 });
 
 test("données structurées : fil d'Ariane et ressource éducative", () => {
