@@ -837,3 +837,84 @@ a.offre-carte:focus-visible{outline:2px solid var(--coral-500);outline-offset:2p
 .eco{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.45}
 .eco strong{display:block;font-size:14px;color:var(--amber-700)}
 @media(max-width:600px){.offre-noel{padding:10px 16px 0}.offre-carte{padding:12px 14px;gap:12px}.offre-txt strong{font-size:16px}.offre-txt span{font-size:13px}}
+
+/* ---------- Rubrique Programmes officiels (/programmes/, #71) ---------- */
+.prog{max-width:1120px;line-height:1.5}
+.prog-h1{font-family:Fraunces,serif;font-size:32px;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0 0 8px}
+.prog-h2{font-family:Fraunces,serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:30px 0 12px}
+.prog-chapo{color:var(--ink-2);font-size:16px;max-width:760px;margin:0 0 18px}
+.prog-petit{font-size:12px;color:var(--ink-3)}
+.prog-carte{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh-soft)}
+.prog-carte h3,.prog-matiere h2{font-family:Fraunces,serif;font-size:16px;font-weight:600;margin:0 0 8px}
+.prog-cycles,.prog-matieres{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.prog-pastilles{display:flex;flex-wrap:wrap;gap:6px}
+.prog-pastille{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px;color:var(--ink)}
+.prog-pastille:hover{border-color:var(--coral);color:var(--coral-700)}
+.prog-changements{margin:8px 0 0;padding-left:18px;columns:2 280px;font-size:13.5px}
+.prog-changements li{margin:0 0 6px;break-inside:avoid}
+.prog-changements a,.prog-source a,.prog-bandeau a{color:var(--coral-700);text-decoration:underline;text-underline-offset:2px}
+.prog-matiere{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.prog-matiere:hover{border-color:var(--coral-200)}
+.prog-nb{font-size:13px;color:var(--ink-2)}
+.prog-point{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:7px;vertical-align:1px}
+.prog-tag{display:inline-block;border-radius:4px;padding:2px 7px;font-size:11.5px;font-weight:600;background:var(--paper-2);color:var(--ink-2)}
+.prog-tag--ambre{background:var(--amber-100);color:var(--amber-700)}
+.prog-tag--vert{background:#DCFCE7;color:#166534}
+.prog-declencheur{display:flex;align-items:center;gap:10px;width:100%;max-width:760px;min-height:48px;padding:0 16px;background:#fff;border:1.5px solid var(--line);border-radius:999px;font:400 15px Inter,system-ui,sans-serif;color:var(--ink-3);cursor:pointer;text-align:left;margin:0 0 6px}
+.prog-declencheur:hover{border-color:var(--coral-200)}
+.prog-page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+.prog-sommaire{position:sticky;top:20px;font-size:13px;display:flex;flex-direction:column}
+.prog-sommaire a{padding:5px 8px;border-radius:10px;color:var(--ink-2)}
+.prog-sommaire a:hover{background:var(--paper-2)}
+.prog-st{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:16px 0 6px 8px}
+.prog-st:first-child{margin-top:0}
+.prog-source{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;margin:14px 0}
+.prog-source .prog-petit{display:block;margin-top:4px}
+.prog-bandeau{background:var(--amber-50);border:1px solid var(--amber-100);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 14px}
+.prog-outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.prog-bouton{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.prog-bouton:hover{border-color:var(--coral);color:var(--coral-700)}
+.prog-plus{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.prog-plus summary{cursor:pointer;font-weight:600;font-size:14px}
+.prog-plus p,.prog-plus li{font-size:14px;color:var(--ink-2)}
+.prog-domaine h2{font-family:Fraunces,serif;font-size:20px;font-weight:600;margin:26px 0 8px}
+.prog-sdom{font-size:14px;font-weight:600;margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.prog-sdom--n2{font-weight:500;color:var(--ink-2);border:0;margin-left:14px}
+.prog-comp{margin:0;padding:0;list-style:none}
+.prog-comp li{position:relative;padding:6px 0 6px 18px;font-size:15px;border-bottom:1px dashed var(--line)}
+.prog-comp li:last-child{border-bottom:0}
+.prog-comp li:before{content:"";position:absolute;left:3px;top:15px;width:6px;height:6px;border-radius:999px;background:var(--line-2)}
+.prog-nouveau{margin-top:28px}
+.prog-appel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--coral-50);border:1px solid var(--coral-100);border-radius:14px;padding:16px 18px;margin:30px 0 0}
+.prog-appel div{flex:1 1 320px}
+.prog-appel h2{font-family:Fraunces,serif;font-size:17px;font-weight:600;margin:0}
+.prog-appel p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
+@media(max-width:900px){.prog-page{grid-template-columns:minmax(0,1fr)}.prog-sommaire{display:none}}
+@media(max-width:600px){.prog-h1{font-size:26px}}
+/* Recherche en surimpression, comme RechercheSurimpression de l'app (charte § Composants signature). */
+.prog-surimp{position:fixed;inset:0;z-index:100}
+.prog-voile{position:absolute;inset:0;background:rgba(31,26,20,.32)}
+.prog-boite{position:relative;max-width:640px;margin:56px auto 16px;padding:0 16px;display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 72px)}
+.prog-barre{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px 0 16px;background:#fff;border:1px solid var(--coral);border-radius:20px;box-shadow:0 0 0 3px var(--coral-100),0 24px 50px -18px rgba(31,26,20,.45)}
+.prog-barre input{flex:1;min-width:0;border:0;outline:0;font:400 17px Inter,system-ui,sans-serif;color:var(--ink);background:none}
+.prog-barre input::placeholder{color:var(--ink-3)}
+.prog-x{width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--ink-3);font-size:15px;cursor:pointer}
+.prog-x:hover{background:var(--paper-2);color:var(--ink)}
+.prog-panneau{background:#fff;border-radius:20px;box-shadow:0 24px 50px -18px rgba(31,26,20,.4);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.prog-corps{overflow-y:auto;padding:6px;max-height:60vh}
+.prog-groupe{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding:10px 12px 4px}
+.prog-ligne{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 10px;border-radius:14px;cursor:pointer;color:var(--ink)}
+.prog-ligne.on{background:var(--coral-50)}
+.prog-vig{flex:none;width:28px;height:28px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink-2)}
+.prog-txt{display:flex;flex-direction:column;min-width:0}
+.prog-t{font-size:14px;line-height:1.4}
+.prog-t mark{background:var(--coral-100);color:inherit;border-radius:3px}
+.prog-s{font-size:12px;color:var(--ink-3);margin-top:1px}
+.prog-vide{padding:18px 16px;font-size:13.5px;color:var(--ink-3)}
+.prog-pied{padding:9px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+@media(max-width:600px){.prog-boite{margin-top:8px;padding:0 8px}}
+@media print{
+  body>header,body>footer,.offre-noel,.prog-sommaire,.prog-declencheur,.prog-outils,.prog-appel,.prog-bandeau a,.ariane{display:none!important}
+  body{background:#fff}.prog-page{display:block}.prog-plus{border:0;padding:0}.prog-comp li{font-size:11pt;padding:2px 0 2px 14px}
+  .prog-domaine h2{font-size:15pt;margin:14px 0 4px;break-after:avoid}.prog-source{border:0;padding:0}
+}

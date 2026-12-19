@@ -38,8 +38,9 @@ test("référencement : titre, description et grand titre distincts sur chaque p
 });
 
 test("titres de l'entrée et de l'espace Enseignants : 50 à 60 caractères, la marque une seule fois", () => {
-  // Les pages Événements empruntent seulement la barre de l'espace Enseignants.
-  for (const p of PAGES.filter((x) => x.espace === "enseignants" && x.rubrique !== "evenements")) {
+  // Les pages Événements et Programmes officiels empruntent seulement la barre de l'espace Enseignants
+  // (titres des programmes : tests/programmes-pages.test.mjs).
+  for (const p of PAGES.filter((x) => x.espace === "enseignants" && x.rubrique !== "evenements" && x.rubrique !== "programmes")) {
     assert.ok(p.titre.length >= 50 && p.titre.length <= 60, `${p.chemin} : ${p.titre.length} caractères`);
     assert.equal(p.titre.match(/MyClassFlow/g).length, 1, p.chemin);
   }
@@ -115,9 +116,10 @@ test("llms.txt : titre, résumé, liens absolus vers des pages existantes, chaqu
   assert.ok(!/\b(?:note|avis|étoiles?)\b/i.test(horsBaseCommune), "aucune note ni avis");
 });
 
-test("17 pages plus les fiches : l'entrée, quatre pages par espace, événements, CGV, confidentialité et une page par fiche", () => {
-  assert.equal(PAGES.length, 17 + FICHES.length);
-  assert.equal(new Set(PAGES.map((p) => p.chemin)).size, 17 + FICHES.length);
+test("17 pages plus les fiches et la rubrique Programmes officiels : l'entrée, quatre pages par espace, événements, CGV, confidentialité, une page par fiche", () => {
+  const programmes = PAGES.filter((p) => p.rubrique === "programmes").length;
+  assert.equal(PAGES.length, 17 + FICHES.length + programmes);
+  assert.equal(new Set(PAGES.map((p) => p.chemin)).size, 17 + FICHES.length + programmes);
 });
 
 test("offre salon fermée (MCF-App#549) : plus de page /salon/ ni de lien vers elle ou vers salon=1", () => {
@@ -427,11 +429,12 @@ test("vocabulaire : les pages décrivent des adaptations, sans catégorie d'él�
   // « aménagement » autorisé depuis la phrase de la page écoles choisie par Joseph (14 oct. 2026, 13 h 35)
   const INTERDITS = /troubl|dys|tdah|\btsa\b|\beana\b|diagnost|\bppre\b|\bpai\b|geva|handicap|besoins? (?:particulier|spécifique|éducatif)|livret de parcours|\blpi\b|neuro|déficien|patholog|dispositif|\bprofils?\b/i;
   const sansImages = (t) => t.replace(/data:[a-z/+-]+;base64,[A-Za-z0-9+/=]+/g, "");
-  for (const p of PAGES.filter((p) => !p.chemin.startsWith("/evenements/"))) {
+  // Programmes officiels : les textes officiels sont repris mot pour mot ; seul notre gabarit est contrôlé.
+  for (const p of PAGES.filter((p) => !p.chemin.startsWith("/evenements/") && p.rubrique !== "programmes")) {
     const m = page(p).match(INTERDITS);
     assert.ok(!m, `${p.chemin} : « ${m?.[0]} »`);
   }
-  for (const fichier of ["presentation/content.html", "assets/js/formulaire.js", "assets/css/base.css"]) {
+  for (const fichier of ["presentation/content.html", "assets/js/formulaire.js", "assets/css/base.css", "outils/corps/programmes.mjs", "assets/js/programmes.js"]) {
     const m = sansImages(readFileSync(fichier, "utf8")).match(INTERDITS);
     assert.ok(!m, `${fichier} : « ${m?.[0]} »`);
   }

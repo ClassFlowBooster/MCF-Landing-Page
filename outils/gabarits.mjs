@@ -65,6 +65,7 @@ function barre(espace, rubrique, megaMenu) {
   </div>
   <div class="nav-links">
     <div class="navrel"><button class="nav-link mega-bouton${rubrique === "fonctionnalites" ? " cur" : ""}" type="button" aria-expanded="false" aria-controls="mega">Fonctionnalités</button>${megaMenu ?? ""}</div>
+    ${espace === "enseignants" ? `<a class="nav-link${rubrique === "programmes" ? " cur" : ""}" href="/programmes/"${rubrique === "programmes" ? ' aria-current="page"' : ""}>Programmes officiels</a>` : ""}
     ${lien("tarifs", e.tarifs)}
     ${lien("telecharger", "Télécharger")}
     <a class="nav-link${rubrique === "evenements" ? " cur" : ""}" href="/evenements/"${rubrique === "evenements" ? ' aria-current="page"' : ""}>Événements</a>
@@ -74,7 +75,7 @@ function barre(espace, rubrique, megaMenu) {
   <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuMobile"><span></span><span></span><span></span></button>
 </nav>
 <nav class="mobile-menu" id="menuMobile" hidden aria-label="Navigation mobile">
-  <a href="/${espace}/fonctionnalites/">Fonctionnalités</a><a href="/${espace}/tarifs/">${echap(e.tarifs)}</a><a href="/${espace}/telecharger/">Télécharger</a><a href="/evenements/">Événements</a>${autres}
+  <a href="/${espace}/fonctionnalites/">Fonctionnalités</a>${espace === "enseignants" ? `<a href="/programmes/">Programmes officiels</a>` : ""}<a href="/${espace}/tarifs/">${echap(e.tarifs)}</a><a href="/${espace}/telecharger/">Télécharger</a><a href="/evenements/">Événements</a>${autres}
 </nav></header>${carteOffreNoel(espace, rubrique)}`;
 }
 

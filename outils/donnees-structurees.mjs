@@ -5,6 +5,8 @@ import { QUESTIONS_PARENTS } from "./corps/accueil-parents.mjs";
 import { FICHES } from "./corps/fiches/index.mjs";
 import { adresseFiche, arianeFiche, ARIANE_FONCTIONNALITES } from "./corps/fiche.mjs";
 import { EVENEMENTS } from "./corps/evenements.mjs";
+import { MODELE } from "./programmes/donnees.mjs";
+import { titreMatiere } from "./corps/programmes.mjs";
 
 export const SITE = "https://myclassflow.fr";
 
@@ -122,6 +124,30 @@ const evenementStructure = (evenement) => ({
   },
 });
 
+// Rubrique Programmes officiels (#71) : fil d'Ariane partout, ressource éducative sur les pages matière.
+const ARIANE_PROGRAMMES = [["Enseignants", "/enseignants/"], ["Programmes officiels", "/programmes/"]];
+const ressourceProgramme = (n, m) => {
+  const p = m.actuel ?? m.suivant;
+  return {
+    "@type": "LearningResource",
+    name: titreMatiere(n, m),
+    inLanguage: "fr-FR",
+    educationalLevel: n.nom,
+    about: m.libelle,
+    learningResourceType: "Programme scolaire",
+    isBasedOn: { "@type": "CreativeWork", name: p.texte, url: p.url },
+    license: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    publisher: { "@id": ORGANISATION["@id"] },
+  };
+};
+const PROGRAMMES = {
+  "/programmes/": [ariane([["Enseignants", "/enseignants/"], ["Programmes officiels", null]], "/programmes/")],
+  ...Object.fromEntries(MODELE.niveaux.flatMap((n) => [
+    [n.chemin, [ariane([...ARIANE_PROGRAMMES, [n.nom, null]], n.chemin)]],
+    ...n.matieres.map((m) => [m.chemin, [ariane([...ARIANE_PROGRAMMES, [n.nom, n.chemin], [m.libelle, null]], m.chemin), ressourceProgramme(n, m)]]),
+  ])),
+};
+
 const PAR_PAGE = {
   // L'accueil n'affiche aucun prix, seulement des outils « Gratuit » : l'offre gratuite seule.
   "/": [ORGANISATION, SITE_WEB, APP([OFFRES_ENSEIGNANT[0]])],
@@ -134,6 +160,7 @@ const PAR_PAGE = {
   "/enseignants/fonctionnalites/": [ariane(ARIANE_FONCTIONNALITES, "/enseignants/fonctionnalites/")],
   "/evenements/forum-avenirs-2026/": [evenementStructure(EVENEMENTS.find((evenement) => evenement.slug === "forum-avenirs-2026"))],
   ...Object.fromEntries(FICHES.map((f) => [adresseFiche(f), [ariane(arianeFiche(f), adresseFiche(f)), articleFiche(f), appFiche(f), faq(f.questions)]])),
+  ...PROGRAMMES,
 };
 
 /** Balise <script type="application/ld+json"> de la page, ou "" si elle n'en a pas. */
