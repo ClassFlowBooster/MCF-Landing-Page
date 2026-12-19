@@ -22,9 +22,13 @@ verifier "ancien PDF retiré" 404 "$(code /assets/docs/modele-fiche.pdf)"
 verifier "ancienne page /salon/" 404 "$(code /salon/)"
 verifier "page 404 servie" 1 "$(curl -s "$BASE/inexistant/" | grep -c -m1 "Cette page n'existe pas")"
 for chemin in /outils/generer.mjs /docs/hebergement.md /tests/serveur.sh /.github/workflows/serveur.yml \
-  /.claude/settings.json /.git/config /.nvmrc /package.json /renovate.json /Dockerfile /deploiement/nginx.conf; do
+  /.claude/settings.json /.git/config /.nvmrc /package.json /renovate.json /Dockerfile /deploiement/nginx.conf \
+  /donnees/programmes.json; do
   verifier "privé $chemin" 404 "$(code "$chemin")"
 done
+verifier "index de recherche des programmes" 200 "$(code /programmes/recherche.json)"
+verifier "type de l'index" "application/json" "$(entete /programmes/recherche.json content-type)"
+verifier "page de programme" 200 "$(code /programmes/ce1/francais/)"
 verifier "robots.txt" 200 "$(code /robots.txt)"
 verifier "sitemap.xml" 200 "$(code /sitemap.xml)"
 verifier "cache HTML" "no-cache" "$(entete / cache-control)"

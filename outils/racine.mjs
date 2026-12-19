@@ -6,6 +6,7 @@ import { adresseFiche } from "./corps/fiche.mjs";
 import { offreEnseignant, offreAdapter, PLANCHER_ECOLE, euros } from "../assets/js/tarifs.js";
 import { CRITERES_APP } from "./corps/criteres-app.mjs";
 import { EVENEMENTS } from "./corps/evenements.mjs";
+import { MODELE } from "./programmes/donnees.mjs";
 
 export { aujourdhui, dateModification } from "./dates.mjs";
 
@@ -50,6 +51,13 @@ Guide complet en un seul fichier (présentation, critères pédagogiques de l'ap
 ${lien("/enseignants/", "Accueil Enseignants")}
 ${lien("/enseignants/fonctionnalites/", "Fonctionnalités")}
 ${FICHES.map((f) => lien(adresseFiche(f), f.ariane)).join("\n")}
+
+## Programmes officiels
+
+Les compétences des programmes officiels de l'Éducation nationale, reprises mot pour mot avec leur source au Bulletin officiel, une page par niveau et par matière.
+
+${lien("/programmes/", "Programmes officiels")}
+${MODELE.niveaux.map((n) => lien(n.chemin, `Programmes en ${n.nom}`)).join("\n")}
 
 ## Offres et abonnements
 
