@@ -55,7 +55,7 @@ export default `<div class="acc">
       <div class="sec-head center">
         <span class="eyebrow center">Ce que votre école obtient</span>
         <h2 class="h-section">Une équipe outillée, des élèves mieux accompagnés</h2>
-        <p class="llede">Tous les programmes officiels, de la maternelle au lycée, suivis chaque mois au Journal officiel.</p>
+        <p class="llede">Tous les <a class="lien-fiche" href="/programmes/">programmes officiels</a>, de la maternelle au lycée, suivis chaque mois au Journal officiel.</p>
       </div>
       <div class="who-grid quatre">
         ${benefice("equipe", "Toute l'équipe équipée", "Chaque enseignant adapte ses supports en quelques secondes.")}

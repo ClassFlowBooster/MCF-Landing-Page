@@ -16,6 +16,8 @@ import confidentialite from "./corps/confidentialite.mjs";
 import { listeEvenements, articleEvenement } from "./corps/evenements.mjs";
 import { fiche, adresseFiche } from "./corps/fiche.mjs";
 import { FICHES } from "./corps/fiches/index.mjs";
+import { pagesProgrammes } from "./corps/programmes.mjs";
+import { MODELE } from "./programmes/donnees.mjs";
 
 export const PAGES = [
   // Barre de navigation de l'accueil (espace enseignants, comme « / »), onglet Événements actif.
@@ -90,6 +92,8 @@ export const PAGES = [
   // Fiches explicatives : rubrique Fonctionnalités de l'espace Enseignants.
   ...FICHES.map((f) => ({ chemin: adresseFiche(f), espace: "enseignants", rubrique: "fonctionnalites",
     titre: f.titre, description: f.description, corps: fiche(f), carte: f.carte })),
+  // Rubrique Programmes officiels (#71) : accueil, 19 niveaux, une page par niveau et par matière.
+  ...pagesProgrammes(MODELE),
 ];
 
 // Page 404 : écrite dans 404.html, hors du plan du site et non indexée.

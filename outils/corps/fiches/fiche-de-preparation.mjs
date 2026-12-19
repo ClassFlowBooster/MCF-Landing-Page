@@ -87,7 +87,7 @@ export default {
     ["Rangez-la dans votre banque", "Classez vos fiches en dossiers, par matière ou par séquence. « Dupliquer » en fait une variante sans repartir de zéro."],
     ["Rattachez-la à une séance", "Son contenu est copié dans la séance de votre cahier journal : le jour venu, tout est prêt."],
   ],
-  noteEtapes: ["Les programmes officiels, déjà dans l'app", "Toutes les compétences des programmes officiels, déjà dans l'app : maternelle, élémentaire (programmes 2025-2026), collège, lycée général, technologique et professionnel (matières générales)."],
+  noteEtapes: ["Les programmes officiels, déjà dans l'app", "Toutes les compétences des <a class=\"lien-fiche\" href=\"/programmes/\">programmes officiels</a>, déjà dans l'app : maternelle, élémentaire (programmes 2025-2026), collège, lycée général, technologique et professionnel (matières générales)."],
   titreEtapes: "Comment la préparer dans MyClassFlow ?",
   illustration,
   blocs: [{ titre: "À quoi ressemble une séance de CE1 avec notre trame ?", html: exemple }],
