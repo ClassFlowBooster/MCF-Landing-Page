@@ -139,10 +139,11 @@
           <p class="form-sub">Nous ouvrons votre accès et vous envoyons le lien par e-mail.</p>
           <div class="edt-college">
             <label class="edt-label" for="essaiCollege">Votre collège</label>
-            <input class="in" id="essaiCollege" name="college" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="essaiColleges" placeholder="Nom, ville ou code UAI">
+            <input class="in" id="essaiCollege" name="college" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="essaiColleges" aria-describedby="essaiAide" placeholder="Nom, ville ou code UAI">
             <input type="hidden" name="uai">
             <ul class="edt-suggestions" id="essaiColleges" role="listbox" hidden></ul>
-            <p class="edt-aide" data-aide-college>Choisissez votre collège dans la liste.</p>
+            <p class="edt-aide edt-statut" data-statut-college role="status" aria-live="polite" hidden></p>
+            <p class="edt-aide" id="essaiAide" data-aide-college>Choisissez votre collège dans la liste.</p>
           </div>
           <input class="in" name="nom" required maxlength="120" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom">
           <input class="in" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Votre fonction (principal, principale adjointe…)" aria-label="Votre fonction">

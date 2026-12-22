@@ -7,6 +7,7 @@ import { envoyer, URL_DEMANDES } from "./formulaire.js";
 const MIN_CARACTERES = 3;
 const DELAI_MS = 250;
 const ECHEC = "L’envoi a échoué, réessayez.";
+const RECHERCHE_KO = "La recherche est indisponible, réessayez.";
 
 export function construireEssai(champs) {
   return { type: "essai_edt", espace: "ecoles", ...champs };
@@ -33,6 +34,7 @@ export function brancherEssai(doc = document, options = {}) {
   const college = champ("college");
   const uai = champ("uai");
   const liste = form.querySelector("#essaiColleges");
+  const statut = form.querySelector("[data-statut-college]");
   const aide = form.querySelector("[data-aide-college]");
   const erreur = form.querySelector(".form-erreur");
   const bouton = form.querySelector('[type="submit"]');
@@ -41,7 +43,7 @@ export function brancherEssai(doc = document, options = {}) {
   let envoiEnCours = false;
   let minut = null;
   let rang = 0;
-  let options_ = [];
+  let optionsLi = [];
   let donnees = [];
   let actif = -1;
 
@@ -49,21 +51,38 @@ export function brancherEssai(doc = document, options = {}) {
     bouton.disabled = envoiEnCours || !uai.value;
     aide.hidden = Boolean(uai.value);
   };
+  const dire = (texte, avecLien) => {
+    statut.textContent = texte;
+    if (avecLien) {
+      const a = doc.createElement("a");
+      a.setAttribute("href", "/ecoles/#contact");
+      a.textContent = "Écrivez-nous";
+      statut.appendChild(a);
+    }
+    statut.hidden = false;
+  };
   const fermer = () => {
+    statut.hidden = true;
+    statut.textContent = "";
     liste.hidden = true;
     liste.replaceChildren();
     college.setAttribute("aria-expanded", "false");
     college.removeAttribute("aria-activedescendant");
-    options_ = []; donnees = []; actif = -1;
+    optionsLi = []; donnees = []; actif = -1;
   };
   const ouvrir = () => { liste.hidden = false; college.setAttribute("aria-expanded", "true"); };
   const activer = (i) => {
     actif = i;
-    options_.forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
-    if (i >= 0) college.setAttribute("aria-activedescendant", options_[i].id);
+    optionsLi.forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
+    if (i >= 0) college.setAttribute("aria-activedescendant", optionsLi[i].id);
     else college.removeAttribute("aria-activedescendant");
   };
+  const annulerRecherche = () => {
+    rang++; // une réponse déjà en vol est ignorée
+    if (minut !== null) { annuler(minut); minut = null; }
+  };
   const choisir = (c) => {
+    annulerRecherche();
     college.value = libelle(c);
     uai.value = c.uai;
     fermer();
@@ -71,31 +90,26 @@ export function brancherEssai(doc = document, options = {}) {
   };
   const afficher = (colleges) => {
     liste.replaceChildren();
-    options_ = []; donnees = colleges; actif = -1;
+    optionsLi = []; donnees = colleges; actif = -1;
     college.removeAttribute("aria-activedescendant");
     if (colleges.length === 0) {
-      const li = doc.createElement("li");
-      li.className = "edt-aucun";
-      li.setAttribute("role", "presentation");
-      li.textContent = "Aucun collège trouvé. ";
-      const a = doc.createElement("a");
-      a.setAttribute("href", "/ecoles/#contact");
-      a.textContent = "Écrivez-nous";
-      li.appendChild(a);
-      liste.appendChild(li);
-    } else {
-      colleges.forEach((c, i) => {
-        const li = doc.createElement("li");
-        li.id = `essaiColleges-${i}`;
-        li.setAttribute("role", "option");
-        li.setAttribute("aria-selected", "false");
-        li.textContent = libelle(c);
-        // mousedown : avant la perte de focus du champ, qui fermerait la liste.
-        li.addEventListener("mousedown", (e) => { e.preventDefault?.(); choisir(c); });
-        liste.appendChild(li);
-        options_.push(li);
-      });
+      fermer();
+      dire("Aucun collège trouvé. ", true);
+      return;
     }
+    colleges.forEach((c, i) => {
+      const li = doc.createElement("li");
+      li.id = `essaiColleges-${i}`;
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", "false");
+      li.textContent = libelle(c);
+      // mousedown : avant la perte de focus du champ, qui fermerait la liste.
+      li.addEventListener("mousedown", (e) => { e.preventDefault?.(); choisir(c); });
+      liste.appendChild(li);
+      optionsLi.push(li);
+    });
+    statut.hidden = false;
+    statut.textContent = colleges.length === 1 ? "1 collège proposé." : `${colleges.length} collèges proposés.`;
     ouvrir();
   };
 
@@ -105,9 +119,11 @@ export function brancherEssai(doc = document, options = {}) {
     try {
       const rep = await fetchImpl(`${URL_DEMANDES}?college=${encodeURIComponent(texte)}`);
       if (!rep.ok) throw new Error("recherche");
-      colleges = (await rep.json()).colleges ?? [];
+      colleges = (await rep.json()).colleges;
+      if (!Array.isArray(colleges)) throw new Error("réponse");
+      colleges = colleges.filter((c) => c && c.uai).map((c) => ({ ...c, ville: c.ville ?? "" }));
     } catch {
-      if (mien === rang) fermer();
+      if (mien === rang) { fermer(); dire(RECHERCHE_KO, true); }
       return;
     }
     if (mien !== rang) return; // une recherche plus récente est partie : la dernière gagne
@@ -125,17 +141,27 @@ export function brancherEssai(doc = document, options = {}) {
   });
   college.addEventListener("keydown", (e) => {
     if (liste.hidden) return;
-    const n = options_.length;
+    const n = optionsLi.length;
     if (e.key === "ArrowDown" && n) { e.preventDefault(); activer((actif + 1) % n); }
     else if (e.key === "ArrowUp" && n) { e.preventDefault(); activer((actif - 1 + n) % n); }
     else if (e.key === "Enter" && actif >= 0) { e.preventDefault(); choisir(donnees[actif]); }
     else if (e.key === "Escape") { e.preventDefault(); rang++; fermer(); }
   });
-  college.addEventListener("blur", () => { minuterie(() => { if (!liste.hidden) fermer(); }, 150); });
+  // mousedown dans la liste : le champ garde le focus (clic sur une option ou sur la barre de défilement).
+  liste.addEventListener("mousedown", (e) => e.preventDefault());
+  college.addEventListener("blur", () => { minuterie(() => { annulerRecherche(); fermer(); }, 150); });
 
-  const pre = lirePreremplissage(doc.location?.hash);
+  const hash = doc.location?.hash ?? "";
+  const pre = lirePreremplissage(hash);
   if (pre.nom) champ("nom").value = pre.nom;
   if (pre.email) champ("email").value = pre.email;
+  if (hash.startsWith("#essai&")) {
+    // Le navigateur ne trouve pas d'élément nommé « essai&nom=… » : on amène nous-mêmes au formulaire.
+    form.scrollIntoView?.({ block: "start" });
+    college.focus?.();
+    // Nom et e-mail ne restent ni dans l'URL ni dans l'historique.
+    (options.history ?? globalThis.history)?.replaceState?.(null, "", "#essai");
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

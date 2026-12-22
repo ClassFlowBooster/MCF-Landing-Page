@@ -22,7 +22,8 @@ class El {
   appendChild(c) { c.parent = this; this.children.push(c); return c; }
   replaceChildren(...cs) { this.children = []; this._texte = ""; cs.forEach((c) => this.appendChild(c)); }
   addEventListener(t, f) { (this.listeners[t] ??= []).push(f); }
-  focus() {}
+  focus() { this.focuse = (this.focuse ?? 0) + 1; }
+  scrollIntoView() { this.defile = (this.defile ?? 0) + 1; }
   checkValidity() { return true; }
   reportValidity() { return true; }
   correspond(sel) {
@@ -51,6 +52,7 @@ function construireDom() {
   const uai = new El("input", { name: "uai", type: "hidden" });
   const liste = new El("ul", { id: "essaiColleges", role: "listbox", hidden: "" });
   const aide = new El("p", { "data-aide-college": "" }); aide.textContent = "Choisissez votre collège dans la liste.";
+  const statut = new El("p", { "data-statut-college": "", role: "status", hidden: "" });
   const nom = new El("input", { name: "nom" });
   const fonction = new El("input", { name: "fonction" });
   const email = new El("input", { name: "email", type: "email" });
@@ -58,13 +60,13 @@ function construireDom() {
   const piege = new El("input", { name: "site_web" });
   const erreur = new El("p", { class: "form-erreur", hidden: "" });
   const bouton = new El("button", { type: "submit", disabled: "" });
-  [college, uai, liste, aide, nom, fonction, email, message, piege, erreur, bouton].forEach((c) => form.appendChild(c));
+  [college, uai, liste, statut, aide, nom, fonction, email, message, piege, erreur, bouton].forEach((c) => form.appendChild(c));
   const merci = new El("div", { class: "form-merci", hidden: "" });
   const body = new El("body");
   body.appendChild(form); body.appendChild(merci);
   const doc = { body, querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s),
     createElement: (t) => new El(t), getElementById: (id) => body.querySelector(`#${id}`), location: { hash: "" } };
-  return { doc, form, college, uai, liste, aide, nom, fonction, email, message, piege, erreur, bouton, merci };
+  return { doc, form, college, uai, liste, statut, aide, nom, fonction, email, message, piege, erreur, bouton, merci };
 }
 
 const JEAN_MOULIN = { uai: "0690001A", nom: "Collège Jean-Moulin", ville: "Lyon", code_postal: "69001" };
@@ -108,7 +110,7 @@ test("lirePreremplissage : autre fragment ou vide → {}", () => {
 
 test("préremplissage appliqué aux champs nom et e-mail", () => {
   const d = construireDom(); d.doc.location.hash = "#essai&nom=Claire%20Martin&email=claire%40ac-lyon.fr";
-  brancherEssai(d.doc, { fetchImpl: () => reponse([]), ...minuteries() });
+  brancherEssai(d.doc, { fetchImpl: () => reponse([]), history: { replaceState() {} }, ...minuteries() });
   assert.equal(d.nom.value, "Claire Martin");
   assert.equal(d.email.value, "claire@ac-lyon.fr");
 });
@@ -154,15 +156,83 @@ test("choix puis frappe → UAI effacé, bouton désactivé", async () => {
   assert.equal(d.aide.hidden, false);
 });
 
-test("« zzzz » → Aucun collège trouvé + lien Écrivez-nous", async () => {
+test("« zzzz » → statut « Aucun collège trouvé. » + lien Écrivez-nous hors du listbox", async () => {
   const d = construireDom(); const m = minuteries();
   brancherEssai(d.doc, { fetchImpl: () => reponse([]), ...m });
   await taper(d, m, "zzzz");
-  assert.ok(d.liste.textContent.includes("Aucun collège trouvé."));
-  const lien = d.liste.querySelector("a");
+  assert.equal(d.statut.hidden, false);
+  assert.ok(d.statut.textContent.includes("Aucun collège trouvé."));
+  const lien = d.statut.querySelector("a");
   assert.equal(lien.textContent, "Écrivez-nous");
   assert.equal(lien.getAttribute("href"), "/ecoles/#contact");
-  assert.equal(d.liste.querySelectorAll('[role="option"]').length, 0);
+  assert.equal(d.liste.hidden, true);
+  assert.equal(d.liste.children.length, 0);
+  assert.equal(d.college.getAttribute("aria-expanded"), "false");
+});
+
+test("un mousedown dans la liste ne fait pas perdre le focus au champ", async () => {
+  const d = construireDom(); const m = minuteries();
+  brancherEssai(d.doc, { fetchImpl: () => reponse([JEAN_MOULIN]), ...m });
+  const e = await d.liste.dispatch("mousedown");
+  assert.equal(e.defaut, true);
+});
+
+test("choix pendant une recherche en vol : la liste ne se rouvre pas", async () => {
+  const d = construireDom(); const m = minuteries(); const attentes = [];
+  const fetchImpl = () => new Promise((res) => attentes.push(res));
+  brancherEssai(d.doc, { fetchImpl, ...m });
+  d.college.value = "Jean"; await d.college.dispatch("input"); await m.tick(); await attendre();
+  attentes[0](reponse([JEAN_MOULIN])); await attendre(); await attendre();
+  d.college.value = "Jeanx"; await d.college.dispatch("input"); await m.tick(); await attendre(); // recherche 2 en vol
+  d.college.value = "Jeanxy"; await d.college.dispatch("input"); // minuterie armée
+  await d.liste.querySelector('[role="option"]')?.dispatch("mousedown");
+  attentes[1]?.(reponse([JEAN_MOULIN])); await attendre(); await attendre();
+  await m.tick(); await attendre();
+  assert.equal(attentes.length, 2, "la minuterie armée ne lance plus de recherche");
+  assert.equal(d.uai.value, "0690001A");
+  assert.equal(d.liste.hidden, true);
+  assert.equal(d.college.getAttribute("aria-expanded"), "false");
+});
+
+test("blur : une recherche en vol ne rouvre pas la liste", async () => {
+  const d = construireDom(); const m = minuteries(); const attentes = [];
+  brancherEssai(d.doc, { fetchImpl: () => new Promise((res) => attentes.push(res)), ...m });
+  d.college.value = "Jean"; await d.college.dispatch("input"); await m.tick(); await attendre();
+  await d.college.dispatch("blur"); await m.tick();
+  attentes[0](reponse([JEAN_MOULIN])); await attendre(); await attendre();
+  assert.equal(d.liste.hidden, true);
+  assert.equal(d.college.getAttribute("aria-expanded"), "false");
+});
+
+for (const [nom, f] of [
+  ["réseau coupé", () => Promise.reject(new TypeError("Failed to fetch"))],
+  ["réponse 500", () => Promise.resolve(new Response("{}", { status: 500 }))],
+  ["réponse sans tableau", () => Promise.resolve(new Response('{"colleges":null}', { status: 200 }))],
+]) {
+  test(`recherche échouée (${nom}) : message sur place`, async () => {
+    const d = construireDom(); const m = minuteries();
+    brancherEssai(d.doc, { fetchImpl: f, ...m });
+    await taper(d, m, "Jean");
+    assert.equal(d.statut.hidden, false);
+    assert.ok(d.statut.textContent.includes("La recherche est indisponible, réessayez."));
+    assert.equal(d.liste.hidden, true);
+  });
+}
+
+test("arrivée depuis l'app : focus sur le collège, défilement, URL nettoyée", () => {
+  const d = construireDom(); d.doc.location.hash = "#essai&nom=Claire%20Martin&email=claire%40ac-lyon.fr";
+  const appels = [];
+  d.form.scrollIntoView = function () { appels.push("defile"); };
+  d.college.focus = function () { appels.push("focus"); };
+  brancherEssai(d.doc, { fetchImpl: () => reponse([]), history: { replaceState: (...a) => appels.push(a) }, ...minuteries() });
+  assert.deepEqual(appels, ["defile", "focus", [null, "", "#essai"]]);
+});
+
+test("pas d'arrivée par #essai : ni focus ni replaceState", () => {
+  const d = construireDom(); const appels = [];
+  d.college.focus = () => appels.push("focus");
+  brancherEssai(d.doc, { fetchImpl: () => reponse([]), history: { replaceState: () => appels.push("rs") }, ...minuteries() });
+  assert.deepEqual(appels, []);
 });
 
 test("réponses dans le désordre : la dernière gagne", async () => {
@@ -239,7 +309,7 @@ test("échec réseau : champs conservés, message affiché, bouton réactivé", 
   assert.equal(d.email.value, "claire@ac-lyon.fr");
   assert.equal(d.uai.value, "0690001A");
   assert.equal(d.erreur.hidden, false);
-  assert.ok(d.erreur.textContent.length > 0);
+  assert.equal(d.erreur.textContent, "Envoi impossible : vérifiez votre connexion et réessayez.");
   assert.equal(d.bouton.disabled, false);
   assert.equal(d.form.hidden, false);
 });

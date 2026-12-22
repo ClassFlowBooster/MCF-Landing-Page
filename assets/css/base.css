@@ -945,5 +945,5 @@ a.offre-carte:focus-visible{outline:2px solid var(--coral-500);outline-offset:2p
 .edt-suggestions{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-pop);max-height:280px;overflow:auto}
 .edt-suggestions li{padding:9px 10px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink)}.edt-suggestions li[aria-selected="true"],.edt-suggestions li:hover{background:var(--paper-2)}
 .edt-suggestions .edt-aucun{cursor:default;color:var(--ink-2)}.edt-suggestions .edt-aucun:hover{background:transparent}
-.edt-aide{margin:4px 0 0;font-size:12px;color:var(--ink-3)}
+.edt-aide{margin:4px 0 0;font-size:12px;color:var(--ink-3)}.edt-statut a{color:inherit;text-decoration:underline}
 @media (max-width:740px){.edt-deux,.edt-liste{grid-template-columns:1fr}.edt-table{font-size:11px}.edt-c{padding:4px 5px;min-height:34px}.edt-c i{display:none}}
