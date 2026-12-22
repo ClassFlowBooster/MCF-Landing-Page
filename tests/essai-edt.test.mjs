@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { construireEssai, lirePreremplissage, brancherEssai } from "../assets/js/essai-edt.js";
+import { construireEssai, lirePreremplissage, brancherEssai, urlDemandes, URL_DEMANDES_TEST } from "../assets/js/essai-edt.js";
 import { URL_DEMANDES } from "../assets/js/formulaire.js";
 
 // ---- DOM factice minimal (pas de jsdom dans le dépôt) ----
@@ -361,4 +361,13 @@ test("envoi sans UAI : aucun POST", async () => {
   brancherEssai(d.doc, { fetchImpl: () => { posts++; return reponse([]); }, ...m });
   await d.form.dispatch("submit");
   assert.equal(posts, 0);
+});
+
+test("urlDemandes : fonction de test en local, prod partout ailleurs", () => {
+  assert.equal(URL_DEMANDES_TEST, "https://xjaixtlxfvnkzvalqvau.supabase.co/functions/v1/demande-contact");
+  assert.equal(urlDemandes("localhost"), URL_DEMANDES_TEST);
+  assert.equal(urlDemandes("127.0.0.1"), URL_DEMANDES_TEST);
+  for (const h of ["myclassflow.fr", "www.myclassflow.fr", "localhost.evil.fr", "", undefined]) {
+    assert.equal(urlDemandes(h), URL_DEMANDES);
+  }
 });

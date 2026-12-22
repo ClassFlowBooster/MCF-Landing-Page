@@ -4,6 +4,13 @@
 // (le fragment n'est jamais envoyé au serveur ni aux journaux).
 import { envoyer, URL_DEMANDES } from "./formulaire.js";
 
+// Recette locale : depuis localhost ou 127.0.0.1, la page parle à la fonction du
+// projet de TEST ; partout ailleurs, à celle de la production.
+export const URL_DEMANDES_TEST = "https://xjaixtlxfvnkzvalqvau.supabase.co/functions/v1/demande-contact";
+export function urlDemandes(hostname) {
+  return hostname === "localhost" || hostname === "127.0.0.1" ? URL_DEMANDES_TEST : URL_DEMANDES;
+}
+
 const MIN_CARACTERES = 3;
 const DELAI_MS = 250;
 const ECHEC = "L’envoi a échoué, réessayez.";
@@ -30,6 +37,7 @@ export function brancherEssai(doc = document, options = {}) {
   const fetchImpl = options.fetchImpl ?? ((...a) => fetch(...a));
   const minuterie = options.setTimeout ?? ((f, ms) => setTimeout(f, ms));
   const annuler = options.clearTimeout ?? ((h) => clearTimeout(h));
+  const url = urlDemandes(doc.location?.hostname);
   const champ = (nom) => form.querySelector(`[name="${nom}"]`);
   const college = champ("college");
   const uai = champ("uai");
@@ -122,7 +130,7 @@ export function brancherEssai(doc = document, options = {}) {
     const mien = ++rang;
     let colleges;
     try {
-      const rep = await fetchImpl(`${URL_DEMANDES}?college=${encodeURIComponent(texte)}`);
+      const rep = await fetchImpl(`${url}?college=${encodeURIComponent(texte)}`);
       if (!rep.ok) throw new Error("recherche");
       colleges = (await rep.json()).colleges;
       if (!Array.isArray(colleges)) throw new Error("réponse");
@@ -184,7 +192,7 @@ export function brancherEssai(doc = document, options = {}) {
       email: champ("email").value.trim(), site_web: champ("site_web").value,
       ...(champ("message").value.trim() ? { message: champ("message").value.trim() } : {}),
     });
-    const r = await envoyer(corps, fetchImpl);
+    const r = await envoyer(corps, fetchImpl, url);
     envoiEnCours = false;
     majEtat();
     if (r.ok) { form.hidden = true; if (merci) merci.hidden = false; return; }
