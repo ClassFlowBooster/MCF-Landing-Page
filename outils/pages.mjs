@@ -86,7 +86,7 @@ export const PAGES = [
     titre: "Installer MyClassFlow dans votre école — Mac, Windows, Android, iPhone",
     description: "Installez MyClassFlow sur les ordinateurs, tablettes et téléphones de l'équipe : Mac, Windows, Android, iPhone ou iPad, en quelques secondes.",
     corps: telecharger("ecoles") },
-  { chemin: "/ecoles/emploi-du-temps/", espace: "ecoles", rubrique: "emploi-du-temps", scripts: [],
+  { chemin: "/ecoles/emploi-du-temps/", espace: "ecoles", rubrique: "emploi-du-temps", scripts: ["essai-edt.js"],
     titre: "Emploi du temps du collège : calcul et ajustement — MyClassFlow",
     description: "Saisissez horaires, classes, enseignants, cours et règles : MyClassFlow calcule l’emploi du temps de votre collège, que vous ajustez à la main. Essai d’un mois.",
     corps: emploiDuTemps },
