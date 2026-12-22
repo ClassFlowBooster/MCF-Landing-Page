@@ -194,6 +194,39 @@ test("choix pendant une recherche en vol : la liste ne se rouvre pas", async () 
   assert.equal(d.college.getAttribute("aria-expanded"), "false");
 });
 
+test("blur : le statut « Aucun collège trouvé » et son lien restent affichés", async () => {
+  const d = construireDom(); const m = minuteries();
+  brancherEssai(d.doc, { fetchImpl: () => reponse([]), ...m });
+  await taper(d, m, "zzzz");
+  await d.college.dispatch("blur"); await m.tick();
+  assert.equal(d.statut.hidden, false);
+  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous");
+  await taper(d, m, "zzzzz"); // la frappe suivante renouvelle le statut
+  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous");
+  d.college.value = "zz"; await d.college.dispatch("input");
+  assert.equal(d.statut.hidden, true);
+});
+
+test("blur : le statut d'échec de recherche reste affiché", async () => {
+  const d = construireDom(); const m = minuteries();
+  brancherEssai(d.doc, { fetchImpl: () => Promise.reject(new TypeError("x")), ...m });
+  await taper(d, m, "Jean");
+  await d.college.dispatch("blur"); await m.tick();
+  assert.ok(d.statut.textContent.includes("La recherche est indisponible"));
+  assert.ok(d.statut.querySelector("a"));
+});
+
+test("blur : le focus revenu dans les 150 ms ne ferme rien", async () => {
+  const d = construireDom(); const m = minuteries();
+  brancherEssai(d.doc, { fetchImpl: () => reponse([JEAN_MOULIN]), ...m });
+  await taper(d, m, "Jean");
+  await d.college.dispatch("blur");
+  await d.college.dispatch("focus");
+  await m.tick();
+  assert.equal(d.liste.hidden, false);
+  assert.equal(d.liste.querySelectorAll('[role="option"]').length, 1);
+});
+
 test("blur : une recherche en vol ne rouvre pas la liste", async () => {
   const d = construireDom(); const m = minuteries(); const attentes = [];
   brancherEssai(d.doc, { fetchImpl: () => new Promise((res) => attentes.push(res)), ...m });

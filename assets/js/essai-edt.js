@@ -42,6 +42,7 @@ export function brancherEssai(doc = document, options = {}) {
 
   let envoiEnCours = false;
   let minut = null;
+  let minutBlur = null;
   let rang = 0;
   let optionsLi = [];
   let donnees = [];
@@ -61,14 +62,18 @@ export function brancherEssai(doc = document, options = {}) {
     }
     statut.hidden = false;
   };
-  const fermer = () => {
-    statut.hidden = true;
-    statut.textContent = "";
+  // Ferme seulement la liste de suggestions ; le statut (et son lien) reste affiché.
+  const fermerListe = () => {
     liste.hidden = true;
     liste.replaceChildren();
     college.setAttribute("aria-expanded", "false");
     college.removeAttribute("aria-activedescendant");
     optionsLi = []; donnees = []; actif = -1;
+  };
+  const fermer = () => {
+    fermerListe();
+    statut.hidden = true;
+    statut.textContent = "";
   };
   const ouvrir = () => { liste.hidden = false; college.setAttribute("aria-expanded", "true"); };
   const activer = (i) => {
@@ -149,7 +154,11 @@ export function brancherEssai(doc = document, options = {}) {
   });
   // mousedown dans la liste : le champ garde le focus (clic sur une option ou sur la barre de défilement).
   liste.addEventListener("mousedown", (e) => e.preventDefault());
-  college.addEventListener("blur", () => { minuterie(() => { annulerRecherche(); fermer(); }, 150); });
+  college.addEventListener("blur", () => {
+    if (minutBlur !== null) annuler(minutBlur);
+    minutBlur = minuterie(() => { minutBlur = null; annulerRecherche(); fermerListe(); if (!statut.querySelector("a")) fermer(); }, 150);
+  });
+  college.addEventListener("focus", () => { if (minutBlur !== null) { annuler(minutBlur); minutBlur = null; } });
 
   const hash = doc.location?.hash ?? "";
   const pre = lirePreremplissage(hash);
