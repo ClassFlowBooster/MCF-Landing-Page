@@ -116,10 +116,10 @@ test("llms.txt : titre, résumé, liens absolus vers des pages existantes, chaqu
   assert.ok(!/\b(?:note|avis|étoiles?)\b/i.test(horsBaseCommune), "aucune note ni avis");
 });
 
-test("17 pages plus les fiches et la rubrique Programmes officiels : l'entrée, quatre pages par espace, événements, CGV, confidentialité, une page par fiche", () => {
+test("18 pages plus les fiches et la rubrique Programmes officiels : l'entrée, quatre pages par espace, la vitrine de l'emploi du temps, événements, CGV, confidentialité, une page par fiche", () => {
   const programmes = PAGES.filter((p) => p.rubrique === "programmes").length;
-  assert.equal(PAGES.length, 17 + FICHES.length + programmes);
-  assert.equal(new Set(PAGES.map((p) => p.chemin)).size, 17 + FICHES.length + programmes);
+  assert.equal(PAGES.length, 18 + FICHES.length + programmes);
+  assert.equal(new Set(PAGES.map((p) => p.chemin)).size, 18 + FICHES.length + programmes);
 });
 
 test("offre salon fermée (MCF-App#549) : plus de page /salon/ ni de lien vers elle ou vers salon=1", () => {

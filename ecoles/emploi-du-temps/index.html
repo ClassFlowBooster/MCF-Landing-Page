@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emploi du temps du collège : calcul et ajustement — MyClassFlow</title>
+<meta name="description" content="Saisissez horaires, classes, enseignants, cours et règles : MyClassFlow calcule l’emploi du temps de votre collège, que vous ajustez à la main. Essai d’un mois." />
+<link rel="canonical" href="https://myclassflow.fr/ecoles/emploi-du-temps/" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+<meta property="og:title" content="Emploi du temps du collège : calcul et ajustement — MyClassFlow" />
+<meta property="og:description" content="Saisissez horaires, classes, enseignants, cours et règles : MyClassFlow calcule l’emploi du temps de votre collège, que vous ajustez à la main. Essai d’un mois." />
+<meta property="og:url" content="https://myclassflow.fr/ecoles/emploi-du-temps/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MyClassFlow" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:image" content="https://myclassflow.fr/assets/img/og-ecoles.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MyClassFlow, espace Écoles : le castor direction et l'accroche « L'école inclusive, outillée pour toute l'équipe »." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap" />
+<link rel="stylesheet" href="/assets/css/base.css" />
+</head>
+<body data-espace="ecoles">
+<header class="header"><nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="/"><img class="castor castor-logo" src="/assets/img/castors/professeur.svg" alt="" width="32" height="32" decoding="async"><span class="brand-nom">My<span class="brand-cf">ClassFlow</span></span></a>
+  <div class="espace-choix">
+    <button class="pill" type="button" aria-haspopup="menu" aria-expanded="false"><img class="castor castor-menu" src="/assets/img/castors/direction.svg" alt="" width="26" height="26" decoding="async">Espace Écoles ▾</button>
+    <div class="espace-menu" role="menu" hidden><a role="menuitem" href="/enseignants/" data-espace="enseignants"><img class="castor castor-menu" src="/assets/img/castors/professeur.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Enseignants</a><a role="menuitem" href="/ecoles/" data-espace="ecoles"><img class="castor castor-menu" src="/assets/img/castors/direction.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Écoles</a><a role="menuitem" href="/parents-enfants/" data-espace="parents-enfants"><img class="castor castor-menu" src="/assets/img/castors/eleve.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Parents / Enfants</a></div>
+  </div>
+  <div class="nav-links">
+    <div class="navrel"><button class="nav-link mega-bouton" type="button" aria-expanded="false" aria-controls="mega">Fonctionnalités</button><div class="mega" id="mega" hidden>
+    <div>
+      <h6>Adapter pour chaque élève</h6>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">✨</span><div><b>Adaptation des supports <span class="tg pay">Abonnement</span></b><span class="t">Vos fiches adaptées automatiquement, selon vos critères</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">💬</span><div><b>Lia, votre assistante <span class="tg pay">Abonnement</span></b><span class="t">Posez vos questions sur vos élèves et vos tâches</span></div></a>
+    </div>
+    <div>
+      <h6>Préparer la classe</h6>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">📓</span><div><b>Cahier journal <span class="tg free">Gratuit</span></b><span class="t">Chaque séance du jour, sa fiche à côté</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">🗓️</span><div><b>Emploi du temps <span class="tg free">Gratuit</span></b><span class="t">Le total d'heures de chaque matière, sans calcul</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">📝</span><div><b>Fiches de préparation <span class="tg free">Gratuit</span></b><span class="t">Séances et séquences, avec les compétences des programmes officiels</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">🤝</span><div><b>Base commune <span class="tg free">Gratuit</span></b><span class="t">Les fiches de prep partagées entre collègues</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">✅</span><div><b>Tâches <span class="tg free">Gratuit</span></b><span class="t">Les choses à faire, par classe et par échéance</span></div></a>
+    </div>
+    <div>
+      <h6>Suivre ses élèves</h6>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">👤</span><div><b>Fiche élève <span class="tg free">Gratuit</span></b><span class="t">Critères pédagogiques, observations, tâches</span></div></a>
+      <a class="mi" href="/ecoles/fonctionnalites/"><span class="ico" aria-hidden="true">📸</span><div><b>Import des élèves par photo <span class="tg free">Gratuit</span></b><span class="t">Une photo de la liste, vos élèves sont ajoutés</span></div></a>
+    </div>
+    <div class="megafoot"><span>La gestion de classe est gratuite, avec 3 adaptations offertes. L'IA en illimité est dans l'abonnement.</span><a href="/ecoles/fonctionnalites/">Voir toutes les fonctionnalités →</a></div>
+  </div></div>
+    
+    <a class="nav-link" href="/ecoles/tarifs/">Tarifs &amp; devis</a>
+    <a class="nav-link" href="/ecoles/telecharger/">Télécharger</a>
+    <a class="nav-link" href="/evenements/">Événements</a>
+  </div>
+  <span class="sp"></span>
+  <a class="btn" href="/ecoles/tarifs/#devis">Demander un devis</a>
+  <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuMobile"><span></span><span></span><span></span></button>
+</nav>
+<nav class="mobile-menu" id="menuMobile" hidden aria-label="Navigation mobile">
+  <a href="/ecoles/fonctionnalites/">Fonctionnalités</a><a href="/ecoles/tarifs/">Tarifs &amp; devis</a><a href="/ecoles/telecharger/">Télécharger</a><a href="/evenements/">Événements</a><a role="menuitem" href="/enseignants/" data-espace="enseignants"><img class="castor castor-menu" src="/assets/img/castors/professeur.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Enseignants</a><a role="menuitem" href="/ecoles/" data-espace="ecoles"><img class="castor castor-menu" src="/assets/img/castors/direction.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Écoles</a><a role="menuitem" href="/parents-enfants/" data-espace="parents-enfants"><img class="castor castor-menu" src="/assets/img/castors/eleve.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Espace Parents / Enfants</a>
+</nav></header>
+<main>
+<div class="acc edt">
+  <section class="section hero edt-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="h-display">L’emploi du temps de votre collège, calculé pour vous</h1>
+        <p class="llede">Vous saisissez les horaires, les classes, les enseignants, les cours et vos règles. MyClassFlow calcule une grille qui respecte vos contraintes, puis vous l’ajustez à la main.</p>
+        <div class="hero-actions">
+          <a class="lbtn lbtn-primary lbtn-lg" href="#essai">Demander un essai</a>
+          <a class="lbtn lbtn-ghost lbtn-lg" href="#saisie">Ce que vous saisissez</a>
+        </div>
+        <div class="hero-reassure"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Hébergé en France</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Aucune donnée d’élève</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Essai d’un mois, complet</span></div>
+      </div>
+      <div class="hero-demo">
+        <figure class="edt-grille" aria-hidden="true">
+          <div class="edt-entete"><b>6e A</b><span>Semaine type</span></div>
+          <div class="edt-table">
+            <div></div><div class="edt-j">Lundi</div><div class="edt-j">Mardi</div><div class="edt-j">Mercredi</div><div class="edt-j">Jeudi</div><div class="edt-j">Vendredi</div>
+            <div class="edt-h">8 h</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div><div class="edt-c"><i style="background:var(--edt-hg)"></i>Hist.-géo.</div><div class="edt-c"><i style="background:var(--edt-sv)"></i>SVT</div>
+            <div class="edt-h">9 h</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-sv)"></i>SVT</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div>
+            <div class="edt-h">10 h 15</div><div class="edt-c"><i style="background:var(--edt-hg)"></i>Hist.-géo.</div><div class="edt-c"><i style="background:var(--edt-ep)"></i>EPS</div><div class="edt-c"><i style="background:var(--edt-te)"></i>Techno.</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div>
+            <div class="edt-h">11 h 15</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div><div class="edt-c"><i style="background:var(--edt-ep)"></i>EPS</div><div class="edt-c edt-vide"></div><div class="edt-c"><i style="background:var(--edt-ar)"></i>Arts plast.</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section edt-saisie" id="saisie">
+    <div class="wrap edt-deux">
+      <div>
+        <h2 class="h-section">Cinq étapes de saisie, un guide à chaque écran</h2>
+        <p class="llede">Rien à importer, rien à installer : tout se fait dans votre navigateur, sur ordinateur. Un guide pas à pas vous accompagne de la première saisie à la grille imprimée.</p>
+      </div>
+      <ol class="edt-etapes">
+        <li><h3>Les horaires</h3><p>Jours de la semaine, créneaux et heures de début et de fin, demi-journées libérées.</p></li>
+        <li><h3>Les classes et les groupes</h3><p>Vos divisions, les regroupements et les groupes de langues ou d’options.</p></li>
+        <li><h3>Les matières et les enseignants</h3><p>Chaque enseignant avec les créneaux où il n’est pas disponible.</p></li>
+        <li><h3>Les cours</h3><p>Qui enseigne quoi, à quel public, combien d’heures, en semaine A ou B, à l’année ou par semestre.</p></li>
+        <li><h3>Vos règles</h3><p>Les obligations à respecter et les souhaits à satisfaire au mieux, chacun avec son importance.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section edt-fait">
+    <div class="wrap">
+      <h2 class="h-section">Ce que fait l’outil</h2>
+      <dl class="edt-liste">
+        <div><dt>Un calcul qui respecte vos règles</dt><dd>MyClassFlow vérifie d’abord que les heures demandées tiennent dans les disponibilités, puis calcule une grille qui respecte toutes les obligations. Le bilan vous dit quels souhaits n’ont pas pu être satisfaits, et pourquoi.</dd></div>
+        <div><dt>La main sur le résultat</dt><dd>Déplacez un cours à la souris : les créneaux impossibles sont grisés. Épinglez ce qui vous convient, puis relancez le calcul autour de vos choix.</dd></div>
+        <div><dt>Plusieurs scénarios</dt><dd>Dupliquez une version pour essayer une autre organisation, et comparez-les côte à côte avant de choisir.</dd></div>
+        <div><dt>Prêt à distribuer</dt><dd>Imprimez l’emploi du temps de chaque classe et de chaque enseignant.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section final" id="demande">
+    <div class="wrap final-grid">
+      <div>
+        <h2>Essayez-le sur votre collège</h2>
+        <p class="llede">L’essai dure un mois et donne accès à tout l’outil. Vous en êtes le responsable et pouvez inviter vos adjoints à travailler avec vous.</p>
+        <ul class="final-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Accès ouvert par notre équipe, sans paiement en ligne</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Les noms et disponibilités de vos enseignants ne sont visibles que de votre équipe de direction</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg> Pour la suite, un devis au nom du collège</li>
+        </ul>
+      </div>
+      <div>
+        <form class="form edt-form" id="essai" data-essai-edt novalidate>
+          <h3>Demander un essai</h3>
+          <p class="form-sub">Nous ouvrons votre accès et vous envoyons le lien par e-mail.</p>
+          <div class="edt-college">
+            <label class="edt-label" for="essaiCollege">Votre collège</label>
+            <input class="in" id="essaiCollege" name="college" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="essaiColleges" placeholder="Nom, ville ou code UAI">
+            <input type="hidden" name="uai">
+            <ul class="edt-suggestions" id="essaiColleges" role="listbox" hidden></ul>
+            <p class="edt-aide" data-aide-college>Choisissez votre collège dans la liste.</p>
+          </div>
+          <input class="in" name="nom" required maxlength="120" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom">
+          <input class="in" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Votre fonction (principal, principale adjointe…)" aria-label="Votre fonction">
+          <input class="in" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail">
+          <textarea class="in" name="message" maxlength="4000" placeholder="Une précision ? (facultatif)" aria-label="Votre message (facultatif)"></textarea>
+          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-erreur" role="alert" hidden></p>
+          <button class="lbtn lbtn-primary lbtn-lg lbtn-block" type="submit" disabled>Demander un essai</button>
+          <p class="form-rgpd">Vos coordonnées servent uniquement à traiter votre demande d’essai. Elles sont conservées 3 ans après notre dernier échange.</p>
+        </form>
+        <div class="form-merci" hidden role="status"><b>Merci, nous revenons vers vous rapidement.</b> Vous recevrez le lien d’accès par e-mail.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <span>© MyClassFlow</span>
+  <a href="/enseignants/">Enseignants</a><a href="/ecoles/">Écoles</a><a href="/parents-enfants/">Parents / Enfants</a>
+  <a href="/presentation/" rel="nofollow">Présentation</a><a href="/evenements/">Événements</a><a href="/cgv/">CGU et CGV</a><a href="/confidentialite/">Confidentialité</a>
+</div></footer>
+<script type="module" src="/assets/js/navigation.js"></script>
+<script type="module" src="/assets/js/noel.js"></script>
+<script type="module" src="/assets/js/offre-noel.js"></script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f5fa39ea16845999ed2d231ef7db04a"}'></script>
+</body>
+</html>
