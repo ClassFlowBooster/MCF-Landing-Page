@@ -12,7 +12,7 @@ export default `<article class="page legal">
     <li>Adresse : 9 rue Robert II, 21000 Dijon</li>
     <li>Contact : contact@myclassflow.fr</li>
   </ul>
-  <p>Pour les données d’élèves qu’un enseignant saisit dans l’application, MyClassFlow agit pour le compte de cet enseignant, qui décide des informations qu’il y enregistre.</p>
+  <p>Pour les données d’élèves qu’un enseignant saisit dans l’application, MyClassFlow agit pour le compte de cet enseignant, qui décide des informations qu’il y enregistre. Pour l’emploi du temps d’un collège, MyClassFlow agit de même pour le compte de l’établissement, qui décide des informations qu’il y enregistre.</p>
 
   <h2>2. Données traitées</h2>
   <ul>
@@ -20,7 +20,7 @@ export default `<article class="page legal">
     <li><strong>Élèves</strong>, saisis par l’enseignant : prénom, nom, sexe, date de naissance, commentaires, observations, aménagements, documents d’accompagnement, adaptations et fiches associées. Certaines de ces informations peuvent concerner la santé d’enfants mineurs : nous recommandons de n’y inscrire que le strict nécessaire.</li>
     <li><strong>Documents</strong> : fichiers, photos et fiches pédagogiques importés pour être adaptés ou conservés.</li>
     <li><strong>Emploi du temps</strong>, saisi par la direction d’un collège : noms des enseignants, leurs disponibilités et les cours qu’ils assurent, avec les classes, salles et horaires de l’établissement. Aucune donnée d’élève n’y est demandée.</li>
-    <li><strong>Demande d’essai de l’emploi du temps</strong> : nom, fonction, adresse e-mail et collège de la personne qui la fait.</li>
+    <li><strong>Demande d’essai de l’emploi du temps</strong> : nom, fonction, adresse e-mail et collège de la personne qui la fait et, le cas échéant, le message joint.</li>
     <li><strong>Abonnement</strong> : les paiements sont traités par Stripe. MyClassFlow ne reçoit ni ne conserve le numéro de carte bancaire ; il connaît l’état de l’abonnement et l’adresse e-mail associée.</li>
   </ul>
 
@@ -28,7 +28,7 @@ export default `<article class="page legal">
   <ul>
     <li>Fournir le service (compte, classes, adaptations de supports) : exécution du contrat.</li>
     <li>Gérer l’abonnement, la facturation et les rappels avant prélèvement : exécution du contrat et obligations légales.</li>
-    <li>Fournir l’emploi du temps à l’établissement pendant son essai ou son abonnement : exécution du contrat.</li>
+    <li>Fournir l’emploi du temps à l’établissement pendant son essai ou son abonnement : exécution du contrat conclu avec l’établissement.</li>
     <li>Traiter une demande d’essai de l’emploi du temps et en assurer le suivi : mesures précontractuelles prises à la demande de l’établissement.</li>
     <li>Répondre aux demandes envoyées à contact@myclassflow.fr : intérêt légitime.</li>
     <li>Envoyer des mails d’accompagnement et de nouveautés : intérêt légitime. Vous pouvez vous y opposer en un clic dans chaque e-mail ou dans « Mon compte › Préférences › E-mails ».</li>

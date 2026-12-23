@@ -163,8 +163,9 @@ test("« zzzz » → statut « Aucun collège trouvé. » + lien Écrivez-nous h
   assert.equal(d.statut.hidden, false);
   assert.ok(d.statut.textContent.includes("Aucun collège trouvé."));
   const lien = d.statut.querySelector("a");
-  assert.equal(lien.textContent, "Écrivez-nous");
+  assert.equal(lien.textContent, "Écrivez-nous, nous ouvrons l’accès à la main.");
   assert.equal(lien.getAttribute("href"), "/ecoles/#contact");
+  assert.equal(d.aide.hidden, true, "l'aide « Choisissez… » contredirait le message : masquée");
   assert.equal(d.liste.hidden, true);
   assert.equal(d.liste.children.length, 0);
   assert.equal(d.college.getAttribute("aria-expanded"), "false");
@@ -200,11 +201,12 @@ test("blur : le statut « Aucun collège trouvé » et son lien restent affiché
   await taper(d, m, "zzzz");
   await d.college.dispatch("blur"); await m.tick();
   assert.equal(d.statut.hidden, false);
-  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous");
+  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous, nous ouvrons l’accès à la main.");
   await taper(d, m, "zzzzz"); // la frappe suivante renouvelle le statut
-  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous");
+  assert.equal(d.statut.querySelector("a").textContent, "Écrivez-nous, nous ouvrons l’accès à la main.");
   d.college.value = "zz"; await d.college.dispatch("input");
   assert.equal(d.statut.hidden, true);
+  assert.equal(d.aide.hidden, false, "statut effacé : l'aide revient");
 });
 
 test("blur : le statut d'échec de recherche reste affiché", async () => {
@@ -249,6 +251,7 @@ for (const [nom, f] of [
     assert.equal(d.statut.hidden, false);
     assert.ok(d.statut.textContent.includes("La recherche est indisponible, réessayez."));
     assert.equal(d.liste.hidden, true);
+    assert.equal(d.aide.hidden, true, "l'aide est masquée tant que l'échec est affiché");
   });
 }
 

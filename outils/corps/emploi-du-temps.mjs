@@ -5,29 +5,29 @@ import { COCHE } from "./sections.mjs";
 // Grille d'illustration : une semaine type de 6e, matières du programme du collège.
 // Purement décorative (aria-hidden), sans nom d'enseignant ni de collège.
 const MATIERES = {
-  fr: ["Français", "var(--edt-fr)"], ma: ["Maths", "var(--edt-ma)"],
-  hg: ["Hist.-géo.", "var(--edt-hg)"], an: ["Anglais", "var(--edt-an)"],
-  sv: ["SVT", "var(--edt-sv)"], ep: ["EPS", "var(--edt-ep)"], ar: ["Arts plast.", "var(--edt-ar)"],
-  te: ["Techno.", "var(--edt-te)"],
+  fr: "Français", ma: "Maths", hg: "Hist.-géo.", an: "Anglais",
+  sv: "SVT", ep: "EPS", ar: "Arts plast.", te: "Techno.",
 };
+// Hist.-géo. et SVT ont la même couleur de matière dans la charte (subj-questionner) : pas de point
+// de couleur, le libellé seul porte la matière.
 const SEMAINE = [
-  ["Lundi", ["fr", "ma", "hg", "an"]],
-  ["Mardi", ["ma", "sv", "ep", "ep"]],
-  ["Mercredi", ["an", "fr", "te", null]],
-  ["Jeudi", ["hg", "ma", "fr", "ar"]],
-  ["Vendredi", ["sv", "an", "ma", "fr"]],
+  ["Lundi", "Lun.", ["fr", "ma", "hg", "an"]],
+  ["Mardi", "Mar.", ["ma", "sv", "ep", "ep"]],
+  ["Mercredi", "Mer.", ["an", "fr", "te", null]],
+  ["Jeudi", "Jeu.", ["hg", "ma", "fr", "ar"]],
+  ["Vendredi", "Ven.", ["sv", "an", "ma", "fr"]],
 ];
 const HEURES = ["8 h", "9 h", "10 h 15", "11 h 15"];
 
 const cellule = (code) => code
-  ? `<div class="edt-c"><i style="background:${MATIERES[code][1]}"></i>${MATIERES[code][0]}</div>`
+  ? `<div class="edt-c">${MATIERES[code]}</div>`
   : `<div class="edt-c edt-vide"></div>`;
 
 const GRILLE = `<figure class="edt-grille" aria-hidden="true">
           <div class="edt-entete"><b>6e A</b><span>Semaine type</span></div>
           <div class="edt-table">
-            <div></div>${SEMAINE.map(([j]) => `<div class="edt-j">${j}</div>`).join("")}
-            ${HEURES.map((h, i) => `<div class="edt-h">${h}</div>${SEMAINE.map(([, cours]) => cellule(cours[i])).join("")}`).join("\n            ")}
+            <div></div>${SEMAINE.map(([long, court]) => `<div class="edt-j"><span class="edt-j-long">${long}</span><span class="edt-j-court">${court}</span></div>`).join("")}
+            ${HEURES.map((h, i) => `<div class="edt-h">${h}</div>${SEMAINE.map(([, , cours]) => cellule(cours[i])).join("")}`).join("\n            ")}
           </div>
         </figure>`;
 
@@ -57,10 +57,22 @@ const formulaire = `<form class="form edt-form" id="essai" data-essai-edt novali
             <p class="edt-aide edt-statut" data-statut-college role="status" aria-live="polite" hidden></p>
             <p class="edt-aide" id="essaiAide" data-aide-college>Choisissez votre collège dans la liste.</p>
           </div>
-          <input class="in" name="nom" required maxlength="120" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom">
-          <input class="in" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Votre fonction (principal, principale adjointe…)" aria-label="Votre fonction">
-          <input class="in" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail">
-          <textarea class="in" name="message" maxlength="4000" placeholder="Une précision ? (facultatif)" aria-label="Votre message (facultatif)"></textarea>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiNom">Votre nom</label>
+            <input class="in" id="essaiNom" name="nom" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiFonction">Votre fonction</label>
+            <input class="in" id="essaiFonction" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Principal, principale adjointe…">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiEmail">Votre e-mail</label>
+            <input class="in" id="essaiEmail" type="email" name="email" required maxlength="254" autocomplete="email">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiMessage">Une précision (facultatif)</label>
+            <textarea class="in" id="essaiMessage" name="message" maxlength="4000"></textarea>
+          </div>
           <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-erreur" role="alert" hidden></p>
           <button class="lbtn lbtn-primary lbtn-lg lbtn-block" type="submit" disabled>Demander un essai</button>

@@ -92,11 +92,11 @@ export default `<div class="acc">
     </div>
   </section>
 
-  <section class="section who" aria-labelledby="edt-college" style="padding-top:0">
+  <section class="section who encart-edt" aria-labelledby="edt-college">
     <div class="wrap">
       <div class="sec-head center"><h2 class="h-section" id="edt-college">Vous dirigez un collège ?</h2>
         <p class="llede">MyClassFlow calcule aussi l’emploi du temps de votre collège : vous saisissez horaires, classes, enseignants, cours et règles, puis vous l’ajustez à la main. Essai d’un mois, ouvert par notre équipe.</p></div>
-      <p class="centre"><a class="lien-suite" href="/ecoles/emploi-du-temps/">Découvrir l’emploi du temps →</a></p>
+      <p class="centre"><a class="lbtn lbtn-ghost" href="/ecoles/emploi-du-temps/">Découvrir l’emploi du temps</a></p>
     </div>
   </section>
 

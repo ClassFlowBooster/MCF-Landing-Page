@@ -83,11 +83,11 @@
         <figure class="edt-grille" aria-hidden="true">
           <div class="edt-entete"><b>6e A</b><span>Semaine type</span></div>
           <div class="edt-table">
-            <div></div><div class="edt-j">Lundi</div><div class="edt-j">Mardi</div><div class="edt-j">Mercredi</div><div class="edt-j">Jeudi</div><div class="edt-j">Vendredi</div>
-            <div class="edt-h">8 h</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div><div class="edt-c"><i style="background:var(--edt-hg)"></i>Hist.-géo.</div><div class="edt-c"><i style="background:var(--edt-sv)"></i>SVT</div>
-            <div class="edt-h">9 h</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-sv)"></i>SVT</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div>
-            <div class="edt-h">10 h 15</div><div class="edt-c"><i style="background:var(--edt-hg)"></i>Hist.-géo.</div><div class="edt-c"><i style="background:var(--edt-ep)"></i>EPS</div><div class="edt-c"><i style="background:var(--edt-te)"></i>Techno.</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div><div class="edt-c"><i style="background:var(--edt-ma)"></i>Maths</div>
-            <div class="edt-h">11 h 15</div><div class="edt-c"><i style="background:var(--edt-an)"></i>Anglais</div><div class="edt-c"><i style="background:var(--edt-ep)"></i>EPS</div><div class="edt-c edt-vide"></div><div class="edt-c"><i style="background:var(--edt-ar)"></i>Arts plast.</div><div class="edt-c"><i style="background:var(--edt-fr)"></i>Français</div>
+            <div></div><div class="edt-j"><span class="edt-j-long">Lundi</span><span class="edt-j-court">Lun.</span></div><div class="edt-j"><span class="edt-j-long">Mardi</span><span class="edt-j-court">Mar.</span></div><div class="edt-j"><span class="edt-j-long">Mercredi</span><span class="edt-j-court">Mer.</span></div><div class="edt-j"><span class="edt-j-long">Jeudi</span><span class="edt-j-court">Jeu.</span></div><div class="edt-j"><span class="edt-j-long">Vendredi</span><span class="edt-j-court">Ven.</span></div>
+            <div class="edt-h">8 h</div><div class="edt-c">Français</div><div class="edt-c">Maths</div><div class="edt-c">Anglais</div><div class="edt-c">Hist.-géo.</div><div class="edt-c">SVT</div>
+            <div class="edt-h">9 h</div><div class="edt-c">Maths</div><div class="edt-c">SVT</div><div class="edt-c">Français</div><div class="edt-c">Maths</div><div class="edt-c">Anglais</div>
+            <div class="edt-h">10 h 15</div><div class="edt-c">Hist.-géo.</div><div class="edt-c">EPS</div><div class="edt-c">Techno.</div><div class="edt-c">Français</div><div class="edt-c">Maths</div>
+            <div class="edt-h">11 h 15</div><div class="edt-c">Anglais</div><div class="edt-c">EPS</div><div class="edt-c edt-vide"></div><div class="edt-c">Arts plast.</div><div class="edt-c">Français</div>
           </div>
         </figure>
       </div>
@@ -145,10 +145,22 @@
             <p class="edt-aide edt-statut" data-statut-college role="status" aria-live="polite" hidden></p>
             <p class="edt-aide" id="essaiAide" data-aide-college>Choisissez votre collège dans la liste.</p>
           </div>
-          <input class="in" name="nom" required maxlength="120" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom">
-          <input class="in" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Votre fonction (principal, principale adjointe…)" aria-label="Votre fonction">
-          <input class="in" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail">
-          <textarea class="in" name="message" maxlength="4000" placeholder="Une précision ? (facultatif)" aria-label="Votre message (facultatif)"></textarea>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiNom">Votre nom</label>
+            <input class="in" id="essaiNom" name="nom" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiFonction">Votre fonction</label>
+            <input class="in" id="essaiFonction" name="fonction" required maxlength="120" autocomplete="organization-title" placeholder="Principal, principale adjointe…">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiEmail">Votre e-mail</label>
+            <input class="in" id="essaiEmail" type="email" name="email" required maxlength="254" autocomplete="email">
+          </div>
+          <div class="edt-champ">
+            <label class="edt-label" for="essaiMessage">Une précision (facultatif)</label>
+            <textarea class="in" id="essaiMessage" name="message" maxlength="4000"></textarea>
+          </div>
           <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-erreur" role="alert" hidden></p>
           <button class="lbtn lbtn-primary lbtn-lg lbtn-block" type="submit" disabled>Demander un essai</button>

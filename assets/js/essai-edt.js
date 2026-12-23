@@ -58,17 +58,19 @@ export function brancherEssai(doc = document, options = {}) {
 
   const majEtat = () => {
     bouton.disabled = envoiEnCours || !uai.value;
-    aide.hidden = Boolean(uai.value);
+    // L'aide cède la place à un statut avec lien (aucun résultat, échec) : elle le contredirait.
+    aide.hidden = Boolean(uai.value) || (!statut.hidden && Boolean(statut.querySelector("a")));
   };
   const dire = (texte, avecLien) => {
     statut.textContent = texte;
     if (avecLien) {
       const a = doc.createElement("a");
       a.setAttribute("href", "/ecoles/#contact");
-      a.textContent = "Écrivez-nous";
+      a.textContent = "Écrivez-nous, nous ouvrons l’accès à la main.";
       statut.appendChild(a);
     }
     statut.hidden = false;
+    majEtat();
   };
   // Ferme seulement la liste de suggestions ; le statut (et son lien) reste affiché.
   const fermerListe = () => {
@@ -82,6 +84,7 @@ export function brancherEssai(doc = document, options = {}) {
     fermerListe();
     statut.hidden = true;
     statut.textContent = "";
+    majEtat();
   };
   const ouvrir = () => { liste.hidden = false; college.setAttribute("aria-expanded", "true"); };
   const activer = (i) => {
