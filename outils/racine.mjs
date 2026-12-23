@@ -79,6 +79,7 @@ ${FICHES.map((f) => `- [Questions : ${f.ariane}](${SITE}${adresseFiche(f)}): ${f
 ## Écoles et familles
 
 ${lien("/ecoles/", "Espace Écoles")}
+${lien("/ecoles/emploi-du-temps/", "Emploi du temps du collège")}
 ${lien("/parents-enfants/", "Espace Parents / Enfants")}
 
 ## Événements
