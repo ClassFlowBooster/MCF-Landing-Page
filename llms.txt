@@ -73,6 +73,7 @@ Les compétences des programmes officiels de l'Éducation nationale, reprises mo
 ## Écoles et familles
 
 - [Espace Écoles](https://myclassflow.fr/ecoles/): Une même démarche d'adaptation dans chaque classe et une seule facture pour l'établissement. Le prix par enseignant baisse dès 5 enseignants.
+- [Emploi du temps du collège](https://myclassflow.fr/ecoles/emploi-du-temps/): Saisissez horaires, classes, enseignants, cours et règles : MyClassFlow calcule l’emploi du temps de votre collège, que vous ajustez à la main. Essai d’un mois.
 - [Espace Parents / Enfants](https://myclassflow.fr/parents-enfants/): Photographiez la leçon ou l'exercice : MyClassFlow Famille le transforme selon les critères pédagogiques que vous cochez. Essai gratuit, sans carte bancaire.
 
 ## Événements

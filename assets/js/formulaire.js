@@ -20,10 +20,10 @@ export function construireContact(champs, espace) {
   return { type: "contact", espace, ...champs };
 }
 
-export async function envoyer(corps, fetchImpl = fetch) {
+export async function envoyer(corps, fetchImpl = fetch, url = URL_DEMANDES) {
   let rep;
   try {
-    rep = await fetchImpl(URL_DEMANDES, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+    rep = await fetchImpl(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
   } catch {
     return { ok: false, message: ECHEC_RESEAU };
   }

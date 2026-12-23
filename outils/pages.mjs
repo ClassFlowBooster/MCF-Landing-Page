@@ -9,6 +9,7 @@ import entree from "./corps/entree.mjs";
 import accueil from "./corps/accueil.mjs";
 import accueilEnseignants, { TITRE_ENSEIGNANTS } from "./corps/accueil-enseignants.mjs";
 import accueilEcoles from "./corps/accueil-ecoles.mjs";
+import emploiDuTemps from "./corps/emploi-du-temps.mjs";
 import accueilParents from "./corps/accueil-parents.mjs";
 import introuvable from "./corps/introuvable.mjs";
 import cgv from "./corps/cgv.mjs";
@@ -85,6 +86,10 @@ export const PAGES = [
     titre: "Installer MyClassFlow dans votre école — Mac, Windows, Android, iPhone",
     description: "Installez MyClassFlow sur les ordinateurs, tablettes et téléphones de l'équipe : Mac, Windows, Android, iPhone ou iPad, en quelques secondes.",
     corps: telecharger("ecoles") },
+  { chemin: "/ecoles/emploi-du-temps/", espace: "ecoles", rubrique: "emploi-du-temps", scripts: ["essai-edt.js"],
+    titre: "Emploi du temps du collège : calcul et ajustement — MyClassFlow",
+    description: "Saisissez horaires, classes, enseignants, cours et règles : MyClassFlow calcule l’emploi du temps de votre collège, que vous ajustez à la main. Essai d’un mois.",
+    corps: emploiDuTemps },
   { chemin: "/parents-enfants/telecharger/", espace: "parents-enfants", rubrique: "telecharger", scripts: ["telecharger.js"],
     titre: "Télécharger MyClassFlow Famille — Mac, Windows, Android, iPhone",
     description: "Installez MyClassFlow Famille sur votre téléphone, votre tablette ou votre ordinateur : Mac, Windows, Android, iPhone ou iPad, en quelques secondes.",
