@@ -27,6 +27,8 @@ const ORGANISATION = {
   logo: `${SITE}/assets/img/apple-touch-icon.png`,
   description: DESCRIPTION,
   founder: FONDATEURS,
+  // Fiche Google Business Profile : relie l'organisation à sa fiche (panneau de marque).
+  sameAs: ["https://maps.google.com/?cid=7891755452802418178"],
 };
 
 const SITE_WEB = { "@type": "WebSite", "@id": `${SITE}/#site`, name: "MyClassFlow", url: `${SITE}/`, inLanguage: "fr-FR", description: DESCRIPTION, publisher: { "@id": ORGANISATION["@id"] } };

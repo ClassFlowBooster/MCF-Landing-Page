@@ -667,6 +667,7 @@ test("identité MyClassFlow : organisation décrite avec ses fondateurs, site et
   const organisation = graphe.find((o) => o["@type"] === "Organization");
   assert.match(organisation.description, /^MyClassFlow /);
   assert.deepEqual(organisation.founder.map((f) => f.name), ["Joseph Solier", "Benoist de Montgrand"]);
+  assert.ok(organisation.sameAs.includes("https://maps.google.com/?cid=7891755452802418178"), "fiche Google Business absente de sameAs");
   assert.ok(html.includes('id="equipe"'), "fondateurs non présentés sur l'accueil");
   assert.equal(graphe.find((o) => o["@type"] === "SoftwareApplication")["@id"], "https://myclassflow.fr/#application");
   for (const p of PAGES) assert.ok(page(p).includes('<meta property="og:locale" content="fr_FR" />'), p.chemin);
