@@ -1,4 +1,134 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>ClassFlowBooster/MCF-Pilotage//renovate/defaut"]
+  "description": "Configuration Renovate en ligne : ce dépôt est public et ne peut pas lire le preset commun, hébergé dans un dépôt privé. Garder les deux alignés.",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Paris",
+  "schedule": [
+    "* 0-6 * * 1"
+  ],
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Tableau de bord des dépendances (Renovate)",
+  "dependencyDashboardHeader": "Versions suivies et mises à jour en attente. Les failles connues partent en PR immédiate avec le label `sécurité` ; le reste est regroupé le lundi matin. Rien n’est fusionné sans validation.",
+  "labels": [
+    "dépendances"
+  ],
+  "automerge": false,
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "dépendances",
+      "sécurité"
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "prCreation": "immediate",
+    "minimumReleaseAge": null,
+    "automerge": false,
+    "commitMessageSuffix": "[SÉCURITÉ]"
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-6 * * 1"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Mineures et correctifs : une seule PR par semaine",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "mises à jour hebdomadaires",
+      "groupSlug": "hebdomadaires"
+    },
+    {
+      "description": "Outils de build épinglés (Flutter, Node, Deno, Python, CLI Supabase) : une PR à part, à valider sur poste avant merge",
+      "matchDepNames": [
+        "flutter",
+        "node",
+        "deno",
+        "python",
+        "supabase/cli"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "outils de build",
+      "groupSlug": "outils"
+    },
+    {
+      "description": "Majeures : une PR par dépendance, jamais regroupées",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dépendances",
+        "majeure"
+      ]
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Deno épinglé dans .dvmrc",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.dvmrc$/"
+      ],
+      "matchStrings": [
+        "^v?(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
+      ],
+      "depNameTemplate": "deno",
+      "packageNameTemplate": "denoland/deno",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "CLI Supabase épinglée dans .supabase-cli-version",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.supabase-cli-version$/"
+      ],
+      "matchStrings": [
+        "^v?(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"
+      ],
+      "depNameTemplate": "supabase/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Paquets npm lancés par npx avec une version exacte dans les workflows (ex. wrangler)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "npx (?<depName>(@[a-z0-9._-]+/)?[a-z0-9._-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "description": "Versions annotées « # renovate: datasource=… depName=… » dans les workflows (ex. OSV-Scanner)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*[A-Za-z0-9_-]+:\\s*[\"']?(?<currentValue>[^\"'\\s]+)"
+      ]
+    }
+  ]
 }
